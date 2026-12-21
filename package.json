@@ -20,5 +20,8 @@
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "^1.55.0"
   }
 }

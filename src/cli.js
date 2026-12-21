@@ -10,11 +10,13 @@
 
 import * as savetube from "./savetube.js";
 import * as tiktokio from "./tiktokio.js";
+import * as snapinsta from "./snapinsta.js";
+import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const PROVIDERS = { savetube, tiktokio };
+const PROVIDERS = { savetube, tiktokio, snapinsta };
 
 const USAGE = `
 scraper — ambil data video & link download (savetube.io & tiktokio.com)
@@ -26,12 +28,13 @@ Opsi:
   --json <file>       simpan hasil ke file JSON
   --csv <file>        simpan hasil ke file CSV
   --file <file>       baca daftar URL dari file (satu URL per baris, # = komentar)
-  --provider <nama>   paksa provider: "savetube" atau "tiktokio" (default: auto)
+  --provider <nama>   paksa provider: "savetube", "tiktokio", atau "snapinsta" (default: auto)
   --lang <kode>       bahasa request savetube (default: en)
   --help              tampilkan bantuan ini
 
-Auto: URL tiktok.com -> tiktokio, URL douyin.com -> savetube.
-TikTokio membedakan video dengan/without watermark; savetube punya MP4 HD & MP3.
+Auto: tiktok.com -> tiktokio, instagram.com -> snapinsta, douyin.com -> savetube.
+TikTokio membedakan video dengan/without watermark; savetube punya MP4 HD & MP3;
+snapinsta butuh Chromium (lihat README).
 
 Contoh:
   node src/cli.js "https://vt.tiktok.com/xxxx/"
@@ -75,11 +78,12 @@ function pickProvider(url, requested) {
     }
     return mod;
   }
-  // auto: tiktokio spesialis tiktok.com, savetube untuk sisanya (douyin dll)
+  // auto: tiktokio spesialis tiktok.com, snapinsta untuk instagram, savetube sisanya
   if (tiktokio.canHandle(url)) return tiktokio;
+  if (snapinsta.canHandle(url)) return snapinsta;
   if (savetube.canHandle(url)) return savetube;
   throw new Error(
-    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, douyin.com)`
+    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, douyin.com)`
   );
 }
 
@@ -158,6 +162,8 @@ async function main() {
     await saveCsv(output, opts.csv);
     console.log(`CSV tersimpan   : ${opts.csv}`);
   }
+
+  await closeBrowser();
 }
 
 main().catch((err) => {

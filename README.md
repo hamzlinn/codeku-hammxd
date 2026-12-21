@@ -7,8 +7,15 @@ download:
 |---|---|---|
 | `tiktokio` | [tiktokio.com](https://tiktokio.com) | TikTok (with/without watermark, HD, MP3) |
 | `savetube` | [savetube.io](https://savetube.io) | TikTok & Douyin (MP4, MP4 HD, MP3) |
+| `snapinsta` | [snapinsta.to](https://snapinsta.to/en46) | Instagram post/reel (foto semua ukuran, video) |
 
-**Zero dependency** — hanya butuh Node.js >= 18 (pakai `fetch` bawaan).
+**Zero dependency** untuk provider TikTok/Douyin. Provider `snapinsta` butuh
+`playwright-core` (sudah di `dependencies`) + binary Chromium:
+
+```bash
+npx playwright install chromium
+# atau arahkan manual: export SNAPINSTA_CHROME_PATH=/path/ke/chrome
+```
 
 > Catatan: gunakan sesuai kebutuhan pribadi dan hormati ToS serta hak cipta
 > dari platform dan pemilik konten. Proyek ini hanya untuk tujuan edukasi.
@@ -29,7 +36,7 @@ node src/cli.js --file daftar-url.txt --json hasil.json
 node src/cli.js "url" --provider savetube
 ```
 
-Auto-routing: URL `tiktok.com` -> tiktokio, URL `douyin.com` -> savetube.
+Auto-routing: URL `tiktok.com` -> tiktokio, `instagram.com` -> snapinsta, `douyin.com` -> savetube.
 
 Contoh output:
 
@@ -77,6 +84,18 @@ await saveCsv(results, "hasil.csv");
 2. Respons JSON `{ status: "ok", data: "<html>" }`
 3. HTML di `data` diparse jadi judul, thumbnail, dan daftar link download
 
+### snapinsta.to
+
+Situs ini dilindungi Cloudflare challenge, jadi dipakai browser headless
+(Playwright + Chromium):
+
+1. Buka `https://snapinsta.to/en46`, tunggu challenge selesai
+2. `POST /api/userverify` (form `url=<ig_url>`) -> JWT `cftoken` (umur ~5 menit)
+3. `POST /api/ajaxSearch` (form `q&t=media&v=v2&lang=en&cftoken=<JWT>`) -> JSON
+   berisi JavaScript ter-obfuscate (packer base-N)
+4. Packer di-decode **murni tanpa eval** (`unpackPacker`), hasil nya HTML
+   download links yang diparse jadi data terstruktur
+
 ## Struktur proyek
 
 ```
@@ -85,9 +104,11 @@ savetube-scraper/
 ├── README.md
 ├── .gitignore
 └── src/
-    ├── util.js         # utilitas bersama (parser, batch, simpan JSON/CSV)
+    ├── util.js         # utilitas bersama (parser, batch, retry, simpan JSON/CSV)
+    ├── browser.js      # browser headless (Playwright) untuk situs anti-bot
     ├── tiktokio.js     # provider tiktokio.com
     ├── savetube.js     # provider savetube.io
+    ├── snapinsta.js    # provider snapinsta.to (Instagram)
     └── cli.js          # command line interface (auto-routing provider)
 ```
 
