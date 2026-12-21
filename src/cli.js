@@ -11,12 +11,13 @@
 import * as savetube from "./savetube.js";
 import * as tiktokio from "./tiktokio.js";
 import * as snapinsta from "./snapinsta.js";
+import * as savetubeco from "./savetubeco.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const PROVIDERS = { savetube, tiktokio, snapinsta };
+const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco };
 
 const USAGE = `
 scraper — ambil data video & link download (savetube.io & tiktokio.com)
@@ -28,13 +29,12 @@ Opsi:
   --json <file>       simpan hasil ke file JSON
   --csv <file>        simpan hasil ke file CSV
   --file <file>       baca daftar URL dari file (satu URL per baris, # = komentar)
-  --provider <nama>   paksa provider: "savetube", "tiktokio", atau "snapinsta" (default: auto)
+  --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", atau "savetubeco" (default: auto)
   --lang <kode>       bahasa request savetube (default: en)
   --help              tampilkan bantuan ini
 
-Auto: tiktok.com -> tiktokio, instagram.com -> snapinsta, douyin.com -> savetube.
-TikTokio membedakan video dengan/without watermark; savetube punya MP4 HD & MP3;
-snapinsta butuh Chromium (lihat README).
+Auto: tiktok.com -> tiktokio, instagram.com -> snapinsta,
+youtube.com/youtu.be -> savetubeco, douyin.com -> savetube.
 
 Contoh:
   node src/cli.js "https://vt.tiktok.com/xxxx/"
@@ -78,12 +78,13 @@ function pickProvider(url, requested) {
     }
     return mod;
   }
-  // auto: tiktokio spesialis tiktok.com, snapinsta untuk instagram, savetube sisanya
+  // auto: tiap platform ke provider spesialis nya
   if (tiktokio.canHandle(url)) return tiktokio;
   if (snapinsta.canHandle(url)) return snapinsta;
+  if (savetubeco.canHandle(url)) return savetubeco;
   if (savetube.canHandle(url)) return savetube;
   throw new Error(
-    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, douyin.com)`
+    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, youtube.com, douyin.com)`
   );
 }
 

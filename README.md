@@ -8,9 +8,10 @@ download:
 | `tiktokio` | [tiktokio.com](https://tiktokio.com) | TikTok (with/without watermark, HD, MP3) |
 | `savetube` | [savetube.io](https://savetube.io) | TikTok & Douyin (MP4, MP4 HD, MP3) |
 | `snapinsta` | [snapinsta.to](https://snapinsta.to/en46) | Instagram post/reel (foto semua ukuran, video) |
+| `savetubeco` | [savetube.co](https://savetube.co) | YouTube watch/shorts/youtu.be (MP4, MP3, thumbnail) |
 
-**Zero dependency** untuk provider TikTok/Douyin. Provider `snapinsta` butuh
-`playwright-core` (sudah di `dependencies`) + binary Chromium:
+**Zero dependency** untuk provider TikTok/Douyin. Provider `snapinsta` &
+`savetubeco` butuh `playwright-core` (sudah di `dependencies`) + binary Chromium:
 
 ```bash
 npx playwright install chromium
@@ -36,7 +37,8 @@ node src/cli.js --file daftar-url.txt --json hasil.json
 node src/cli.js "url" --provider savetube
 ```
 
-Auto-routing: URL `tiktok.com` -> tiktokio, `instagram.com` -> snapinsta, `douyin.com` -> savetube.
+Auto-routing: `tiktok.com` -> tiktokio, `instagram.com` -> snapinsta,
+`youtube.com`/`youtu.be` -> savetubeco, `douyin.com` -> savetube.
 
 Contoh output:
 
@@ -96,6 +98,18 @@ Situs ini dilindungi Cloudflare challenge, jadi dipakai browser headless
 4. Packer di-decode **murni tanpa eval** (`unpackPacker`), hasil nya HTML
    download links yang diparse jadi data terstruktur
 
+### savetube.co (YouTube)
+
+Semua request CDN ditolak bila dikirim di luar browser (server memvalidasi
+fingerprint klien), jadi dijalankan dari dalam halaman browser headless:
+
+1. `GET https://media.savetube.vip/api/random-cdn` -> server CDN rotasi
+2. `POST https://{cdn}/v2/info` (JSON `{ url }`) -> payload **terenkripsi**:
+   base64 -> 16 byte pertama = IV, sisanya AES-128-CBC. Key hex hasil bedah
+   chunk JS web nya. Hasil decrypt: metadata + daftar format + `key`
+3. Format yang url-nya belum diisi (mis. MP3) diambil lewat
+   `POST https://{cdn}/download` (JSON `{ downloadType, quality, key }`)
+
 ## Struktur proyek
 
 ```
@@ -107,8 +121,9 @@ savetube-scraper/
     ├── util.js         # utilitas bersama (parser, batch, retry, simpan JSON/CSV)
     ├── browser.js      # browser headless (Playwright) untuk situs anti-bot
     ├── tiktokio.js     # provider tiktokio.com
-    ├── savetube.js     # provider savetube.io
+    ├── savetube.js     # provider savetube.io (TikTok/Douyin)
     ├── snapinsta.js    # provider snapinsta.to (Instagram)
+    ├── savetubeco.js   # provider savetube.co (YouTube)
     └── cli.js          # command line interface (auto-routing provider)
 ```
 
