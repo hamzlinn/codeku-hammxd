@@ -12,12 +12,13 @@ import * as savetube from "./savetube.js";
 import * as tiktokio from "./tiktokio.js";
 import * as snapinsta from "./snapinsta.js";
 import * as savetubeco from "./savetubeco.js";
+import * as spotify from "./spotify.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco };
+const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify };
 
 const USAGE = `
 scraper — ambil data video & link download (savetube.io & tiktokio.com)
@@ -29,12 +30,15 @@ Opsi:
   --json <file>       simpan hasil ke file JSON
   --csv <file>        simpan hasil ke file CSV
   --file <file>       baca daftar URL dari file (satu URL per baris, # = komentar)
-  --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", atau "savetubeco" (default: auto)
+  --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", "savetubeco", "spotify" (default: auto)
   --lang <kode>       bahasa request savetube (default: en)
+  --search "<query>"  cari di Spotify (metadata: track/album/artist/playlist)
+  --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
 Auto: tiktok.com -> tiktokio, instagram.com -> snapinsta,
-youtube.com/youtu.be -> savetubeco, douyin.com -> savetube.
+youtube.com/youtu.be -> savetubeco, douyin.com -> savetube,
+open.spotify.com -> spotify (metadata + preview 30s, TANPA download full).
 
 Contoh:
   node src/cli.js "https://vt.tiktok.com/xxxx/"
@@ -50,6 +54,8 @@ function parseArgs(argv) {
     file: null,
     lang: "en",
     provider: "auto",
+    search: null,
+    limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -59,6 +65,8 @@ function parseArgs(argv) {
     else if (a === "--file") opts.file = argv[++i];
     else if (a === "--lang") opts.lang = argv[++i];
     else if (a === "--provider") opts.provider = (argv[++i] ?? "").toLowerCase();
+    else if (a === "--search") opts.search = argv[++i];
+    else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
   return opts;
@@ -82,9 +90,10 @@ function pickProvider(url, requested) {
   if (tiktokio.canHandle(url)) return tiktokio;
   if (snapinsta.canHandle(url)) return snapinsta;
   if (savetubeco.canHandle(url)) return savetubeco;
+  if (spotify.canHandle(url)) return spotify;
   if (savetube.canHandle(url)) return savetube;
   throw new Error(
-    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, youtube.com, douyin.com)`
+    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, youtube.com, douyin.com, open.spotify.com)`
   );
 }
 
@@ -99,12 +108,46 @@ function printItem(item) {
   }
 }
 
+function printSearchResult(item, i) {
+  console.log(`${String(i + 1).padStart(2)}. [${item.type}] ${item.name}`);
+  console.log(`    ${item.url}`);
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
+  }
+
+  // mode pencarian Spotify
+  if (opts.search !== null && opts.search !== undefined) {
+    if (typeof opts.search !== "string" || opts.search === "") {
+      console.error('Error: --search butuh query, contoh: --search "rick astley"');
+      process.exit(1);
+    }
+    console.log(`Mencari "${opts.search}" di Spotify ...`);
+    const results = await spotify.search(opts.search, { limit: opts.limit });
+    results.forEach((r, i) => printSearchResult(r, i));
+    console.log(`\n${results.length} hasil. Ambil metadata satu URL dengan:`);
+    console.log(`  node src/cli.js "${results[0]?.url}"`);
+    if (opts.json) {
+      await mkdir(path.dirname(opts.json), { recursive: true });
+      await saveJson(results, opts.json);
+      console.log(`JSON tersimpan  : ${opts.json}`);
+    }
+    if (opts.csv) {
+      await mkdir(path.dirname(opts.csv), { recursive: true });
+      // search result bukan item links; simpan sebagai kolom tunggal via saveJson-style CSV sederhana
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = ["type,id,name,url", ...results.map((r) => [r.type, r.id, r.name, r.url].map(esc).join(","))];
+      const { writeFile } = await import("node:fs/promises");
+      await writeFile(opts.csv, rows.join("\n") + "\n", "utf8");
+      console.log(`CSV tersimpan   : ${opts.csv}`);
+    }
+    await closeBrowser();
+    return;
   }
 
   if (opts.file) {

@@ -9,6 +9,7 @@ download:
 | `savetube` | [savetube.io](https://savetube.io) | TikTok & Douyin (MP4, MP4 HD, MP3) |
 | `snapinsta` | [snapinsta.to](https://snapinsta.to/en46) | Instagram post/reel (foto semua ukuran, video) |
 | `savetubeco` | [savetube.co](https://savetube.co) | YouTube watch/shorts/youtu.be (MP4, MP3, thumbnail) |
+| `spotify` | [open.spotify.com](https://open.spotify.com) | Metadata & search (judul, artis, cover, **preview 30s** — tanpa download full-track) |
 
 **Zero dependency** untuk provider TikTok/Douyin. Provider `snapinsta` &
 `savetubeco` butuh `playwright-core` (sudah di `dependencies`) + binary Chromium:
@@ -38,7 +39,23 @@ node src/cli.js "url" --provider savetube
 ```
 
 Auto-routing: `tiktok.com` -> tiktokio, `instagram.com` -> snapinsta,
-`youtube.com`/`youtu.be` -> savetubeco, `douyin.com` -> savetube.
+`youtube.com`/`youtu.be` -> savetubeco, `douyin.com` -> savetube,
+`open.spotify.com` -> spotify.
+
+## Spotify: metadata & search (tanpa download full-track)
+
+Audio Spotify di-DRM dan berhak cipta, jadi provider ini HANYA menyediakan
+data publik: metadata (judul, artis, album, rilis), cover art, dan link
+**preview MP3 30 detik** yang Spotify sediakan secara resmi.
+
+```bash
+# cari lagu/album/artist/playlist
+node src/cli.js --search "rick astley" --limit 10
+
+# metadata + preview + cover satu URL
+node src/cli.js "https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8"
+node src/cli.js "https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6"  # album: preview semua track
+```
 
 Contoh output:
 
@@ -110,6 +127,15 @@ fingerprint klien), jadi dijalankan dari dalam halaman browser headless:
 3. Format yang url-nya belum diisi (mis. MP3) diambil lewat
    `POST https://{cdn}/download` (JSON `{ downloadType, quality, key }`)
 
+### open.spotify.com
+
+1. Metadata: `GET https://open.spotify.com/embed/{type}/{id}` -> parse
+   `__NEXT_DATA__` -> entity (judul, artis, rilis, `audioPreview` 30s, cover)
+2. Search: halaman `open.spotify.com/search/{query}` di-render client-side,
+   jadi dibuka di Chromium headless dan hasil di-ekstrak dari DOM
+3. Token API anonim Spotify diblokir Spotify sendiri untuk pihak ketiga
+   (Developer Terms), jadi tidak digunakan — dan tidak perlu
+
 ## Struktur proyek
 
 ```
@@ -124,6 +150,7 @@ savetube-scraper/
     ├── savetube.js     # provider savetube.io (TikTok/Douyin)
     ├── snapinsta.js    # provider snapinsta.to (Instagram)
     ├── savetubeco.js   # provider savetube.co (YouTube)
+    ├── spotify.js      # provider open.spotify.com (metadata, search, preview 30s)
     └── cli.js          # command line interface (auto-routing provider)
 ```
 
