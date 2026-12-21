@@ -5,9 +5,9 @@
  *   1. POST https://savetube.io/api/ajaxSearch  (form-urlencoded: q=<url>&lang=<lang>)
  *      -> response JSON: { status: "ok", data: "<html berisi data video & link>" }
  *   2. HTML di `data` diparse jadi object terstruktur di sini.
- *
- * Zero dependency: pakai fetch bawaan Node (>=18) + regex parser kecil.
  */
+
+import { stripHtml, decodeAmp, parseAttrs, scrapeMany, withRateLimitRetry } from "./util.js";
 
 const BASE_URL = "https://savetube.io";
 const SEARCH_ENDPOINT = `${BASE_URL}/api/ajaxSearch`;
@@ -21,43 +21,24 @@ const HEADERS = {
   Origin: BASE_URL,
 };
 
-/** Pola URL TikTok/Douyin yang diterima savetube.io */
+/** URL TikTok/Douyin yang diterima savetube.io */
 const URL_PATTERN =
   /^(https?:\/\/)?(www\.|m\.|vt\.|vm\.)?(tiktok\.com|douyin\.com|iesdouyin\.com)\/\S+/i;
 
-/** Ekstrak semua atribut dari tag HTML jadi object */
-function parseAttrs(tagHtml) {
-  const attrs = {};
-  for (const m of tagHtml.matchAll(/([a-zA-Z-]+)="([^"]*)"/g)) {
-    attrs[m[1].toLowerCase()] = m[2];
-  }
-  return attrs;
+/** Provider ini bisa menangani URL apa? */
+export function canHandle(url) {
+  return URL_PATTERN.test(url.trim());
 }
 
-/** Buang tag HTML, decode entity umum, rapikan whitespace */
-function stripHtml(html) {
-  return html
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16))
-    )
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/** Decode HTML entity &amp; -> & (URL hasil parse sering masih ter-escape) */
-function decodeAmp(text) {
-  return String(text).replace(/&amp;/g, "&");
-}
+/** Nama provider */
+export const providerName = "savetube";
 
 /**
  * Parse HTML hasil ajaxSearch jadi data terstruktur.
  * @param {string} html
  * @returns {{ title: string, thumbnail: string|null, links: Array<{label: string, type: string, quality: string, url: string}> }}
  */
-function parseResultHtml(html) {
+export function parseResultHtml(html) {
   const result = { title: "", thumbnail: null, links: [] };
 
   const thumb = html.match(/<img src="([^"]+)"/);
@@ -77,12 +58,12 @@ function parseResultHtml(html) {
     // "Download MP3"     -> { type: "mp3", quality: "" }
     const parts = label.replace(/^download\s+/i, "").split(/\s+/);
     const type = (parts[0] || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    const quality = parts.slice(1).join(" ").toLowerCase();
+    const quality = parts.slice(1).join(" ").toLowerCase() || "default";
 
     result.links.push({
       label,
       type: type || "unknown",
-      quality: quality || "default",
+      quality,
       url: decodeAmp(attrs.href),
     });
   }
@@ -97,12 +78,12 @@ function parseResultHtml(html) {
  * Scrape satu video.
  * @param {string} videoUrl URL TikTok/Douyin
  * @param {{ lang?: string }} [opts]
- * @returns {Promise<{ source: string, query: string, title: string, thumbnail: string|null, links: Array<object>, scrapedAt: string }>}
+ * @returns {Promise<{ provider: string, source: string, query: string, title: string, thumbnail: string|null, links: Array<object>, scrapedAt: string }>}
  */
 export async function scrape(videoUrl, opts = {}) {
   const lang = opts.lang ?? "en";
 
-  if (!URL_PATTERN.test(videoUrl.trim())) {
+  if (!canHandle(videoUrl)) {
     throw new Error(
       `URL tidak didukung savetube.io: "${videoUrl}". ` +
         "Gunakan link TikTok atau Douyin."
@@ -127,8 +108,12 @@ export async function scrape(videoUrl, opts = {}) {
   }
 
   const parsed = parseResultHtml(json.data);
+  if (parsed.links.length === 0) {
+    throw new Error("tidak ada link download di respon savetube");
+  }
 
   return {
+    provider: providerName,
     source: BASE_URL,
     query: videoUrl.trim(),
     title: parsed.title,
@@ -139,53 +124,8 @@ export async function scrape(videoUrl, opts = {}) {
 }
 
 /**
- * Scrape banyak video sekaligus. Error per item dikumpulkan, tidak menghentikan batch.
- * @param {string[]} urls
- * @returns {Promise<Array<{ ok: true, data: object } | { ok: false, url: string, error: string }>>}
+ * Scrape banyak video sekaligus. Error per item dikumpulkan.
+ * Otomatis ada jeda antar request + retry saat kena rate limit.
  */
-export async function scrapeMany(urls, opts = {}) {
-  const results = [];
-  for (const url of urls) {
-    try {
-      results.push({ ok: true, data: await scrape(url, opts) });
-    } catch (err) {
-      results.push({ ok: false, url, error: err.message });
-    }
-  }
-  return results;
-}
-
-/**
- * Simpan hasil scrape ke file JSON.
- * @param {object|array} data
- * @param {string} path
- */
-export async function saveJson(data, path) {
-  const { writeFile } = await import("node:fs/promises");
-  await writeFile(path, JSON.stringify(data, null, 2) + "\n", "utf8");
-}
-
-/**
- * Simpan hasil scrape ke file CSV (satu baris per link download).
- * @param {object|array} data  Hasil scrape() atau hasil scrapeMany()
- * @param {string} path
- */
-export async function saveCsv(data, path) {
-  const { writeFile } = await import("node:fs/promises");
-  const items = Array.isArray(data)
-    ? data.flatMap((d) => (d.ok ? [d.data] : []))
-    : [data];
-
-  const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = ["query,title,type,quality,url,scraped_at"];
-  for (const item of items) {
-    for (const link of item.links ?? []) {
-      rows.push(
-        [item.query, item.title, link.type, link.quality, link.url, item.scrapedAt]
-          .map(esc)
-          .join(",")
-      );
-    }
-  }
-  await writeFile(path, rows.join("\n") + "\n", "utf8");
-}
+export const scrapeManySavetube = (urls, opts = {}) =>
+  scrapeMany(withRateLimitRetry(scrape), urls, opts);

@@ -1,37 +1,53 @@
 #!/usr/bin/env node
 /**
- * cli.js — Command line interface untuk savetube-scraper.
+ * cli.js — Command line interface untuk scraper multi-provider.
  *
  * Contoh pakai:
  *   node src/cli.js "https://www.tiktok.com/@user/video/123"
  *   node src/cli.js "url1" "url2" --json hasil.json --csv hasil.csv
- *   node src/cli.js --file daftar-url.txt --json hasil.json
+ *   node src/cli.js "url" --provider savetube
  */
 
-import { scrape, scrapeMany, saveJson, saveCsv } from "./savetube.js";
+import * as savetube from "./savetube.js";
+import * as tiktokio from "./tiktokio.js";
+import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
+const PROVIDERS = { savetube, tiktokio };
+
 const USAGE = `
-savetube-scraper — ambil data video & link download dari savetube.io
+scraper — ambil data video & link download (savetube.io & tiktokio.com)
 
 Pakai:
   node src/cli.js <url> [url2 ...] [opsi]
 
 Opsi:
-  --json <file>   simpan hasil ke file JSON
-  --csv <file>    simpan hasil ke file CSV
-  --file <file>   baca daftar URL dari file (satu URL per baris)
-  --lang <kode>   bahasa request (default: en)
-  --help          tampilkan bantuan ini
+  --json <file>       simpan hasil ke file JSON
+  --csv <file>        simpan hasil ke file CSV
+  --file <file>       baca daftar URL dari file (satu URL per baris, # = komentar)
+  --provider <nama>   paksa provider: "savetube" atau "tiktokio" (default: auto)
+  --lang <kode>       bahasa request savetube (default: en)
+  --help              tampilkan bantuan ini
+
+Auto: URL tiktok.com -> tiktokio, URL douyin.com -> savetube.
+TikTokio membedakan video dengan/without watermark; savetube punya MP4 HD & MP3.
 
 Contoh:
   node src/cli.js "https://vt.tiktok.com/xxxx/"
   node src/cli.js "url1" "url2" --json hasil.json --csv hasil.csv
+  node src/cli.js --file daftar-url.txt --json hasil.json
 `;
 
 function parseArgs(argv) {
-  const opts = { urls: [], json: null, csv: null, file: null, lang: "en" };
+  const opts = {
+    urls: [],
+    json: null,
+    csv: null,
+    file: null,
+    lang: "en",
+    provider: "auto",
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--help" || a === "-h") opts.help = true;
@@ -39,14 +55,37 @@ function parseArgs(argv) {
     else if (a === "--csv") opts.csv = argv[++i];
     else if (a === "--file") opts.file = argv[++i];
     else if (a === "--lang") opts.lang = argv[++i];
-    else if (a === "https://savetube.io/en/home") continue; // bantu default
+    else if (a === "--provider") opts.provider = (argv[++i] ?? "").toLowerCase();
     else opts.urls.push(a);
   }
   return opts;
 }
 
+/** Pilih provider untuk satu URL */
+function pickProvider(url, requested) {
+  if (requested !== "auto") {
+    const mod = PROVIDERS[requested];
+    if (!mod) {
+      throw new Error(
+        `provider tidak dikenal: "${requested}" (pilihan: ${Object.keys(PROVIDERS).join(", ")})`
+      );
+    }
+    if (!mod.canHandle(url)) {
+      throw new Error(`${requested} tidak mendukung URL: ${url}`);
+    }
+    return mod;
+  }
+  // auto: tiktokio spesialis tiktok.com, savetube untuk sisanya (douyin dll)
+  if (tiktokio.canHandle(url)) return tiktokio;
+  if (savetube.canHandle(url)) return savetube;
+  throw new Error(
+    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, douyin.com)`
+  );
+}
+
 function printItem(item) {
-  console.log(`\nJudul    : ${item.title || "(kosong)"}`);
+  console.log(`\nProvider : ${item.provider}`);
+  console.log(`Judul    : ${item.title || "(kosong)"}`);
   console.log(`URL      : ${item.query}`);
   if (item.thumbnail) console.log(`Thumbnail: ${item.thumbnail}`);
   console.log(`Link (${item.links.length}):`);
@@ -71,16 +110,38 @@ async function main() {
     }
   }
 
-  console.log(`Scraping ${opts.urls.length} URL ...`);
+  console.log(`Scraping ${opts.urls.length} URL (provider: ${opts.provider}) ...`);
 
   let output;
   if (opts.urls.length === 1) {
-    output = await scrape(opts.urls[0], { lang: opts.lang });
+    const mod = pickProvider(opts.urls[0], opts.provider);
+    output = await mod.scrape(opts.urls[0], { lang: opts.lang });
     printItem(output);
   } else {
-    const results = await scrapeMany(opts.urls, { lang: opts.lang });
-    const ok = results.filter((r) => r.ok);
-    const fail = results.filter((r) => !r.ok);
+    // kelompokkan per provider supaya tiap URL diproses provider yang tepat
+    const results = [];
+    const groups = new Map(); // mod -> [{ index, url }]
+    for (const [i, url] of opts.urls.entries()) {
+      try {
+        const mod = pickProvider(url, opts.provider);
+        if (!groups.has(mod)) groups.set(mod, []);
+        groups.get(mod).push({ index: i, url });
+      } catch (err) {
+        results[i] = { ok: false, url, error: err.message };
+      }
+    }
+
+    for (const [mod, items] of groups) {
+      const sub = await scrapeMany(withRateLimitRetry(mod.scrape), items.map((it) => it.url), {
+        lang: opts.lang,
+      });
+      for (const [j, r] of sub.entries()) {
+        results[items[j].index] = r;
+      }
+    }
+
+    const ok = results.filter((r) => r?.ok);
+    const fail = results.filter((r) => r && !r.ok);
     for (const r of ok) printItem(r.data);
     for (const r of fail) console.error(`\nGAGAL: ${r.url}\n  ${r.error}`);
     console.log(`\nSelesai: ${ok.length} sukses, ${fail.length} gagal.`);
