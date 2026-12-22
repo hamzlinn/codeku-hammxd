@@ -71,13 +71,7 @@ body {
 .blob-blue { background: #3b82f6; }
 .blob-violet { background: #8b5cf6; }
 
-/* teks gradasi untuk satu kata hero */
-.text-gradient {
-  background: linear-gradient(100deg, #22c55e 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+/* teks gradasi dihapus — gradient text adalah AI-tell (flag impeccable) */
 
 /* glow minimal ala terminal, hanya di elemen hero */
 .glow {

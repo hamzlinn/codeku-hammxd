@@ -69,7 +69,7 @@ export default function LandingPage() {
             <h1 className="mt-6 max-w-3xl font-mono text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
               Satu scraper.
               <br />
-              <span className="text-gradient glow">Lima platform.</span>
+              <span className="text-accent glow">Lima platform.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-fg">
               Scraper multi-provider untuk TikTok, Instagram, YouTube, Douyin,
