@@ -178,6 +178,16 @@ npm run dev        # buka http://localhost:3000
 - Design: Dark Mode (OLED) — terminal gelap + aksen hijau, Fira Code/Fira Sans
   (design system dari UI UX Pro Max)
 
+### Deploy ke Vercel
+
+1. Push repo ini ke GitHub (sudah), lalu di [vercel.com](https://vercel.com)
+   → Add New Project → pilih repo `codeku-hammxd`
+2. **Root Directory** set ke `web` (biarkan framework preset "Next.js")
+3. Environment Variables tambahkan `SCRAPER_DISABLE_BROWSER` = `1`
+   (Chromium tidak bisa jalan di serverless — provider fetch tetap normal)
+4. Deploy. Provider fetch-based (tiktokio, instadlp, savetube, spotify
+   metadata) berfungsi; provider browser hanya jalan saat dev lokal
+
 ## Lisensi
 
 MIT

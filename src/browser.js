@@ -59,6 +59,14 @@ const LAUNCH_ARGS = [
 let browserPromise = null;
 
 export async function getBrowser() {
+  // Di serverless (Vercel dll) Chromium tidak bisa jalan — kasih error jelas
+  if (process.env.SCRAPER_DISABLE_BROWSER === "1") {
+    throw new Error(
+      "provider ini butuh Chromium headless dan tidak tersedia di deployment " +
+        "serverless. Jalankan secara lokal (npm run dev) atau gunakan provider " +
+        "lain yang berbasis fetch."
+    );
+  }
   if (!browserPromise) browserPromise = launch();
   return browserPromise;
 }

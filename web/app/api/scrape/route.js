@@ -4,7 +4,8 @@ import { closeBrowser, getBrowser } from "../../../../src/browser.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+// batas aman untuk plan Hobby Vercel (maks 60 detik)
+export const maxDuration = 60;
 
 const SUPPORTED = [
   "savetube",
