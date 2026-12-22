@@ -16,7 +16,7 @@ export default function ApiDocsPage() {
           HammXD API — rest api gratis
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-fg">
-          API dashboard scraper ini terbuka untuk publik, tanpa key. Gunakan
+          API scraper ini terbuka untuk publik, tanpa key. Gunakan
           dengan bijak: hormati rate limit dan ToS layanan sumber.
         </p>
 

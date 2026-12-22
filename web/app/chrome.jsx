@@ -2,7 +2,6 @@ import Link from "next/link";
 
 const NAV = [
   { href: "/", label: "Kode" },
-  { href: "/dashboard", label: "Dashboard" },
   { href: "/request", label: "Request" },
   { href: "/owner", label: "Owner" },
   { href: "/api-docs", label: "API" },

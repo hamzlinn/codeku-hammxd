@@ -59,10 +59,10 @@ export default function HomePage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-mono">
               <Link
-                href="/dashboard"
+                href="/api-docs"
                 className="rounded-lg bg-foreground px-4 py-2 font-semibold text-background transition-opacity hover:opacity-85"
               >
-                Coba Dashboard →
+                Dokumentasi API →
               </Link>
               <a
                 href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
