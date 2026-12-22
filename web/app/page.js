@@ -72,6 +72,24 @@ const STATS = [
   { label: "node", value: "≥18" },
 ];
 
+/* ---- Credits — edit array di sini kalau mau ubah ---- */
+const CREDITS = {
+  creator: { name: "HammXD", url: "https://github.com/hamzlinn" },
+  base: { name: "codeku-hammxd", url: "https://github.com/hamzlinn/codeku-hammxd" },
+  saluran: [
+    // tautan saluran: { name: "WhatsApp Channel", url: "https://..." }
+    { name: "Saluran (segera)", url: null },
+  ],
+  sumber: [
+    { name: "tiktokio.com", url: "https://tiktokio.com" },
+    { name: "instadlp.com", url: "https://instadlp.com" },
+    { name: "savetube.io", url: "https://savetube.io" },
+    { name: "savetube.co", url: "https://savetube.co" },
+    { name: "snapinsta.to", url: "https://snapinsta.to" },
+    { name: "generator.email", url: "https://generator.email" },
+  ],
+};
+
 export default function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -186,6 +204,78 @@ export default function LandingPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+        {/* Credits */}
+        <section className="border-t border-border bg-card">
+          <div className="mx-auto max-w-5xl px-4 py-12">
+            <h2 className="font-mono text-lg font-semibold">Credits</h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-border bg-background p-5">
+                <p className="font-mono text-xs text-muted-fg">Creator</p>
+                <a
+                  href={CREDITS.creator.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-block font-mono text-sm font-semibold text-accent hover:underline"
+                >
+                  {CREDITS.creator.name}
+                </a>
+              </div>
+              <div className="rounded-xl border border-border bg-background p-5">
+                <p className="font-mono text-xs text-muted-fg">Base / Repo</p>
+                <a
+                  href={CREDITS.base.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-block font-mono text-sm font-semibold text-accent hover:underline"
+                >
+                  {CREDITS.base.name}
+                </a>
+              </div>
+              <div className="rounded-xl border border-border bg-background p-5">
+                <p className="font-mono text-xs text-muted-fg">Saluran</p>
+                <ul className="mt-2 space-y-1">
+                  {CREDITS.saluran.map((s) =>
+                    s.url ? (
+                      <li key={s.name}>
+                        <a
+                          href={s.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-sm font-semibold text-accent hover:underline"
+                        >
+                          {s.name} ↗
+                        </a>
+                      </li>
+                    ) : (
+                      <li key={s.name} className="font-mono text-sm text-muted-fg">
+                        {s.name}
+                      </li>
+                    )
+                  )}
+                </ul>
+              </div>
+            </div>
+            <div className="mt-3 rounded-xl border border-border bg-background p-5">
+              <p className="font-mono text-xs text-muted-fg">
+                Sumber layanan (web yang di-scrape oleh provider masing-masing)
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {CREDITS.sumber.map((s) => (
+                  <li key={s.name}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-xs text-accent hover:underline"
+                    >
+                      {s.name} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       </main>
