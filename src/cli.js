@@ -13,12 +13,13 @@ import * as tiktokio from "./tiktokio.js";
 import * as snapinsta from "./snapinsta.js";
 import * as savetubeco from "./savetubeco.js";
 import * as spotify from "./spotify.js";
+import * as instadlp from "./instadlp.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify };
+const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify, instadlp };
 
 const USAGE = `
 scraper — ambil data video & link download (savetube.io & tiktokio.com)
@@ -30,7 +31,7 @@ Opsi:
   --json <file>       simpan hasil ke file JSON
   --csv <file>        simpan hasil ke file CSV
   --file <file>       baca daftar URL dari file (satu URL per baris, # = komentar)
-  --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", "savetubeco", "spotify" (default: auto)
+  --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", "instadlp", "savetubeco", "spotify" (default: auto)
   --lang <kode>       bahasa request savetube (default: en)
   --search "<query>"  cari di Spotify (metadata: track/album/artist/playlist)
   --limit <n>         batas hasil --search (default: 20)
@@ -87,11 +88,13 @@ function pickProvider(url, requested) {
     return mod;
   }
   // auto: tiap platform ke provider spesialis nya
+  // instagram -> instadlp (plain fetch, metadata lengkap), fallback snapinsta
   if (tiktokio.canHandle(url)) return tiktokio;
-  if (snapinsta.canHandle(url)) return snapinsta;
+  if (instadlp.canHandle(url)) return instadlp;
   if (savetubeco.canHandle(url)) return savetubeco;
   if (spotify.canHandle(url)) return spotify;
   if (savetube.canHandle(url)) return savetube;
+  if (snapinsta.canHandle(url)) return snapinsta;
   throw new Error(
     `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, youtube.com, douyin.com, open.spotify.com)`
   );

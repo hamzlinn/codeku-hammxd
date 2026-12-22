@@ -10,6 +10,7 @@ download:
 | `snapinsta` | [snapinsta.to](https://snapinsta.to/en46) | Instagram post/reel (foto semua ukuran, video) |
 | `savetubeco` | [savetube.co](https://savetube.co) | YouTube watch/shorts/youtu.be (MP4, MP3, thumbnail) |
 | `spotify` | [open.spotify.com](https://open.spotify.com) | Metadata & search (judul, artis, cover, **preview 30s** — tanpa download full-track) |
+| `instadlp` | [instadlp.com](https://instadlp.com) | Instagram post/reel/carousel (video, foto, metadata lengkap, tanpa browser) |
 
 **Zero dependency** untuk provider TikTok/Douyin. Provider `snapinsta` &
 `savetubeco` butuh `playwright-core` (sudah di `dependencies`) + binary Chromium:
@@ -38,9 +39,9 @@ node src/cli.js --file daftar-url.txt --json hasil.json
 node src/cli.js "url" --provider savetube
 ```
 
-Auto-routing: `tiktok.com` -> tiktokio, `instagram.com` -> snapinsta,
-`youtube.com`/`youtu.be` -> savetubeco, `douyin.com` -> savetube,
-`open.spotify.com` -> spotify.
+Auto-routing: `tiktok.com` -> tiktokio, `instagram.com` -> instadlp
+(fallback: snapinsta), `youtube.com`/`youtu.be` -> savetubeco,
+`douyin.com` -> savetube, `open.spotify.com` -> spotify.
 
 ## Spotify: metadata & search (tanpa download full-track)
 
@@ -150,6 +151,7 @@ savetube-scraper/
     ├── savetube.js     # provider savetube.io (TikTok/Douyin)
     ├── snapinsta.js    # provider snapinsta.to (Instagram)
     ├── savetubeco.js   # provider savetube.co (YouTube)
+    ├── instadlp.js     # provider instadlp.com (Instagram, tanpa browser)
     ├── spotify.js      # provider open.spotify.com (metadata, search, preview 30s)
     └── cli.js          # command line interface (auto-routing provider)
 ```
