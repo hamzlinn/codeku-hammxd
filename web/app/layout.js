@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Scraper Hub — multi-platform media scraper",
+  title: "Scraper Hub: multi-platform media scraper",
   description:
     "Snippet & dashboard scraper multi-provider: TikTok, Instagram, YouTube, Douyin, Spotify metadata, inbox temporary. Node.js, zero dependency core.",
 };

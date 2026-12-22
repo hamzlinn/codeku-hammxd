@@ -26,9 +26,9 @@ export default function OwnerPage() {
             </div>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-fg">
-            Scraper Hub dibangun dari nol: bedah API satu per satu, dari
-            TikTok sampai inbox temporary — sebagai proyek belajar scraping
-            dan web. Semua kode terbuka di GitHub.
+            Scraper Hub dibangun HammXD dari nol: membedah API satu per satu,
+            dari TikTok sampai inbox temporary, sebagai proyek belajar scraping
+            dan pengembangan web. Semua kode terbuka di GitHub.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 font-mono text-xs">
             <a

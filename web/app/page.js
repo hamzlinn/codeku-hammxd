@@ -20,8 +20,8 @@ export default function HomePage() {
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-fg">
               Kumpulan kode scraper multi-platform: TikTok, Instagram, YouTube,
-              Douyin, Spotify, dan inbox temporary. Semua siap copas — lihat
-              kode asli, salin, atau unduh langsung.
+              Douyin, Spotify, dan inbox temporary. Semua siap copas: lihat
+              kode aslinya, salin, atau unduh langsung.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs">
               <Link

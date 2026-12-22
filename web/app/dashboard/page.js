@@ -5,12 +5,12 @@ import { Header, Footer } from "../chrome.jsx";
 
 const ALL_PROVIDERS = [
   { value: "auto", label: "auto (deteksi dari URL)", browser: false },
-  { value: "tiktokio", label: "tiktokio — TikTok", browser: false },
-  { value: "instadlp", label: "instadlp — Instagram", browser: false },
-  { value: "savetubeco", label: "savetubeco — YouTube", browser: true },
-  { value: "savetube", label: "savetube — TikTok/Douyin", browser: false },
-  { value: "spotify", label: "spotify — metadata & preview", browser: false },
-  { value: "snapinsta", label: "snapinsta — Instagram (fallback)", browser: true },
+  { value: "tiktokio", label: "tiktokio (TikTok)", browser: false },
+  { value: "instadlp", label: "instadlp (Instagram)", browser: false },
+  { value: "savetubeco", label: "savetubeco (YouTube)", browser: true },
+  { value: "savetube", label: "savetube (TikTok/Douyin)", browser: false },
+  { value: "spotify", label: "spotify (metadata & preview)", browser: false },
+  { value: "snapinsta", label: "snapinsta (Instagram (fallback))", browser: true },
 ];
 
 const HISTORY_KEY = "scraper-hub-history";
@@ -210,7 +210,7 @@ export default function DashboardPage() {
         {!browserEnabled && (
           <p className="mt-3 rounded-lg border border-border bg-muted/50 px-3 py-2 font-mono text-[11px] leading-relaxed text-muted-fg">
             mode serverless: provider berbasis browser (YouTube, snapinsta)
-            tidak tersedia di sini — jalankan secara lokal untuk provider
+            tidak tersedia di sini. Jalankan secara lokal untuk provider
             tersebut.
           </p>
         )}
