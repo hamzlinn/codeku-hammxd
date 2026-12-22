@@ -87,7 +87,9 @@ async function launch() {
         "atau set env SNAPINSTA_CHROME_PATH ke path chrome/chromium."
     );
   }
-  const { chromium } = await import("playwright-core");
+  // import malas + webpackIgnore: webpack tidak perlu resolve playwright-core
+  // saat build (module ada di node_modules root, dipakai hanya runtime lokal)
+  const { chromium } = await import(/* webpackIgnore: true */ "playwright-core");
   return chromium.launch({ executablePath, headless: true, args: LAUNCH_ARGS });
 }
 
