@@ -143,7 +143,10 @@ node src/cli.js "https://vt.tiktok.com/xxxx/"
 node src/cli.js "url1" "url2" --json hasil.json --csv hasil.csv
 
 # cari di spotify
-node src/cli.js --search "rick astley" --limit 10`}</code>
+node src/cli.js --search "rick astley" --limit 10
+
+# baca inbox temporary generator.email
+node src/cli.js --mail "nama@somoj.com"`}</code>
           </pre>
         </section>
       </main>

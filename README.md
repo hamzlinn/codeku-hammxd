@@ -53,6 +53,9 @@ data publik: metadata (judul, artis, album, rilis), cover art, dan link
 # cari lagu/album/artist/playlist
 node src/cli.js --search "rick astley" --limit 10
 
+# baca inbox temporary generator.email
+node src/cli.js --mail "nama@somoj.com"
+
 # metadata + preview + cover satu URL
 node src/cli.js "https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8"
 node src/cli.js "https://open.spotify.com/album/6eUW0wxWtzkFdaEFsTJto6"  # album: preview semua track
