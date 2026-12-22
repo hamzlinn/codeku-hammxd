@@ -1,5 +1,30 @@
 import Link from "next/link";
 import { Header, Footer } from "./chrome.jsx";
+import CodeBlock from "./CodeBlock.jsx";
+
+const RAW_BASE =
+  "https://raw.githubusercontent.com/hamzlinn/codeku-hammxd/main";
+
+const SNIPPET = `# Scraper Hub — multi-platform media scraper
+# Core Node.js tanpa dependency (provider browser opsional pakai playwright-core)
+
+# clone & jalankan
+git clone https://github.com/hamzlinn/codeku-hammxd.git
+cd codeku-hammxd
+
+# satu url, provider otomatis
+node src/cli.js "https://vt.tiktok.com/xxxx/"
+
+# banyak url, simpan json + csv
+node src/cli.js "url1" "url2" --json hasil.json --csv hasil.csv
+
+# cari di spotify (metadata)
+node src/cli.js --search "rick astley" --limit 10
+
+# baca inbox temporary generator.email
+node src/cli.js --mail "nama@somoj.com"`;
+
+const TAGS = ["Scraper", "Downloader", "Node.js", "Zero-dependency core"];
 
 const PROVIDERS = [
   {
@@ -49,83 +74,108 @@ const STATS = [
 
 export default function LandingPage() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden">
-      {/* ambient blobs — sumber cahaya untuk glass panels */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="blob blob-emerald h-96 w-96 -top-24 -left-24" />
-        <div className="blob blob-blue h-[28rem] w-[28rem] top-1/3 -right-32" />
-        <div className="blob blob-violet h-80 w-80 bottom-0 left-1/3" />
-      </div>
+    <div className="flex min-h-screen flex-col">
+      <Header />
 
-      <div className="relative flex flex-1 flex-col">
-        <Header />
-
-        <main className="flex-1">
-          {/* Hero */}
-          <section className="mx-auto max-w-5xl px-4 pt-24 pb-20">
-            <p className="inline-block rounded-full glass px-4 py-1.5 font-mono text-xs text-accent">
-              $ npx scraper-hub &quot;https://...&quot; --json hasil.json
-            </p>
-            <h1 className="mt-6 max-w-3xl font-mono text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
-              Satu scraper.
-              <br />
-              <span className="text-accent glow">Lima platform.</span>
+      <main className="flex-1">
+        {/* Kepala snippet */}
+        <section className="border-b border-border bg-card">
+          <div className="mx-auto max-w-5xl px-4 py-10">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              Scraper Hub — Multi-platform Media Scraper
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-fg">
-              Scraper multi-provider untuk TikTok, Instagram, YouTube, Douyin,
-              dan metadata Spotify. Core Node.js tanpa dependency — situs yang
-              butuh anti-bot dilewati pakai Chromium headless. Hasil rapi:
-              judul, thumbnail, dan semua link download, siap diekspor JSON/CSV.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-2">
+              {TAGS.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full bg-accent/10 px-3 py-0.5 font-mono text-xs text-accent"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* Tombol aksi ala halaman snippet */}
+            <div className="mt-5 flex flex-wrap gap-2 font-mono text-xs">
               <Link
                 href="/dashboard"
-                className="rounded-xl bg-accent px-6 py-3 font-mono text-sm font-semibold text-on-accent shadow-[0_8px_30px_rgb(34,197,94,0.25)] transition-transform hover:-translate-y-0.5"
+                className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent transition-colors hover:opacity-90"
               >
                 Buka Dashboard →
               </Link>
               <a
+                href={`${RAW_BASE}/src/cli.js`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+              >
+                Raw
+              </a>
+              <a
+                href={`${RAW_BASE}/src/providers.js`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+              >
+                Download .js
+              </a>
+              <a
                 href="https://github.com/hamzlinn/codeku-hammxd"
                 target="_blank"
                 rel="noreferrer"
-                className="glass rounded-xl px-6 py-3 font-mono text-sm text-foreground transition-colors hover:bg-white/10"
+                className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
               >
-                Lihat kode di GitHub
+                GitHub ↗
               </a>
             </div>
 
-            {/* Stats — glass tiles */}
-            <dl className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {STATS.map((s) => (
-                <div key={s.label} className="glass rounded-2xl px-5 py-5">
+                <div
+                  key={s.label}
+                  className="rounded-lg border border-border bg-background px-4 py-3"
+                >
                   <dt className="font-mono text-xs text-muted-fg">{s.label}</dt>
-                  <dd className="glow mt-2 font-mono text-3xl font-bold text-accent">
+                  <dd className="mt-1 font-mono text-2xl font-bold text-accent">
                     {s.value}
                   </dd>
                 </div>
               ))}
             </dl>
-          </section>
+          </div>
+        </section>
 
-          {/* Provider grid */}
-          <section className="mx-auto max-w-5xl px-4 pb-20">
-            <h2 className="font-mono text-2xl font-semibold">
+        {/* Snippet kode */}
+        <section className="mx-auto max-w-5xl px-4 py-12">
+          <h2 className="font-mono text-lg font-semibold">Instalasi &amp; pakai</h2>
+          <p className="mt-1 text-sm text-muted-fg">
+            Satu perintah per kebutuhan — provider dipilih otomatis dari URL.
+          </p>
+          <div className="mt-6">
+            <CodeBlock code={SNIPPET} label="scraper-hub.sh" />
+          </div>
+        </section>
+
+        {/* Provider grid */}
+        <section className="border-t border-border bg-card">
+          <div className="mx-auto max-w-5xl px-4 py-12">
+            <h2 className="font-mono text-lg font-semibold">
               Provider yang didukung
             </h2>
-            <p className="mt-1 font-mono text-xs text-muted-fg">
+            <p className="mt-1 text-sm text-muted-fg">
               auto-routing: URL ditentukan otomatis ke provider yang tepat
             </p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {PROVIDERS.map((p) => (
                 <li
                   key={p.name}
-                  className="glass rounded-2xl p-5 transition-all hover:-translate-y-1 hover:bg-white/10"
+                  className="rounded-xl border border-border bg-background p-5 transition-colors hover:border-accent/60"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-sm font-semibold text-accent">
                       {p.platform}
                     </span>
-                    <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted-fg">
+                    <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-fg">
                       {p.note}
                     </span>
                   </div>
@@ -136,29 +186,11 @@ export default function LandingPage() {
                 </li>
               ))}
             </ul>
-          </section>
+          </div>
+        </section>
+      </main>
 
-          {/* Cara pakai */}
-          <section className="mx-auto max-w-5xl px-4 pb-24">
-            <h2 className="font-mono text-2xl font-semibold">Dari terminal</h2>
-            <pre className="glass mt-6 overflow-x-auto rounded-2xl p-6 font-mono text-xs leading-relaxed text-muted-fg">
-              <code>{`# satu url, provider otomatis
-node src/cli.js "https://vt.tiktok.com/xxxx/"
-
-# banyak url, simpan json + csv
-node src/cli.js "url1" "url2" --json hasil.json --csv hasil.csv
-
-# cari di spotify
-node src/cli.js --search "rick astley" --limit 10
-
-# baca inbox temporary generator.email
-node src/cli.js --mail "nama@somoj.com"`}</code>
-            </pre>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }
