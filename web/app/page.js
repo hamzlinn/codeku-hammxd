@@ -27,12 +27,6 @@ const EKOSISTEM = [
     internal: true,
   },
   {
-    href: "/api-docs",
-    title: "HammXD API",
-    desc: "rest api gratis & dokumentasi",
-    internal: true,
-  },
-  {
     href: "https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N",
     title: "Channel WhatsApp",
     desc: "kabar & update terbaru",
@@ -59,10 +53,10 @@ export default function HomePage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs font-mono">
               <Link
-                href="/api-docs"
+                href="/request"
                 className="rounded-lg bg-foreground px-4 py-2 font-semibold text-background transition-opacity hover:opacity-85"
               >
-                Dokumentasi API →
+                Request Kode →
               </Link>
               <a
                 href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"

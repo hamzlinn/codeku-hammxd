@@ -4,7 +4,6 @@ const NAV = [
   { href: "/", label: "Kode" },
   { href: "/request", label: "Request" },
   { href: "/owner", label: "Owner" },
-  { href: "/api-docs", label: "API" },
 ];
 
 export function Header() {
