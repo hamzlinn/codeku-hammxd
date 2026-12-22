@@ -9,6 +9,7 @@
  */
 
 import { PROVIDERS, pickProvider } from "./providers.js";
+import * as genmail from "./genmail.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
@@ -27,6 +28,7 @@ Opsi:
   --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", "instadlp", "savetubeco", "spotify" (default: auto)
   --lang <kode>       bahasa request savetube (default: en)
   --search "<query>"  cari di Spotify (metadata: track/album/artist/playlist)
+  --mail <alamat>     baca inbox temporary generator.email (contoh: nama@somoj.com)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -49,6 +51,7 @@ function parseArgs(argv) {
     lang: "en",
     provider: "auto",
     search: null,
+    mail: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -60,6 +63,7 @@ function parseArgs(argv) {
     else if (a === "--lang") opts.lang = argv[++i];
     else if (a === "--provider") opts.provider = (argv[++i] ?? "").toLowerCase();
     else if (a === "--search") opts.search = argv[++i];
+    else if (a === "--mail") opts.mail = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -85,9 +89,33 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
+  }
+
+  // mode pembaca inbox generator.email
+  if (opts.mail !== null && opts.mail !== undefined) {
+    if (typeof opts.mail !== "string" || opts.mail === "") {
+      console.error('Error: --mail butuh alamat, contoh: --mail "nama@somoj.com"');
+      process.exit(1);
+    }
+    console.log(`Membaca inbox ${opts.mail} ...`);
+    const r = await genmail.inbox(opts.mail);
+    console.log(`Alamat aktif : ${r.address}`);
+    if (r.empty) {
+      console.log("Inbox masih kosong.");
+      console.log("Catatan: kirim email ke alamat itu, lalu jalankan lagi perintah ini.");
+    } else {
+      r.messages.forEach((msg, i) => {
+        console.log(`${i + 1}. [${msg.time || "?"}] ${msg.from}`);
+        console.log(`   ${msg.subject}`);
+        if (msg.id) console.log(`   id: ${msg.id} (baca isi: module messageSource)`);
+      });
+      console.log(`\n${r.messages.length} pesan.`);
+    }
+    await closeBrowser();
+    return;
   }
 
   // mode pencarian Spotify

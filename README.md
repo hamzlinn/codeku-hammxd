@@ -153,6 +153,7 @@ savetube-scraper/
     ├── savetubeco.js   # provider savetube.co (YouTube)
     ├── instadlp.js     # provider instadlp.com (Instagram, tanpa browser)
     ├── spotify.js      # provider open.spotify.com (metadata, search, preview 30s)
+    ├── genmail.js      # provider generator.email (pembaca inbox temporary)
     ├── providers.js    # registry provider + auto-routing (dipakai CLI & web)
     └── cli.js          # command line interface (auto-routing provider)
 └── web/                # Scraper Hub — Next.js + Tailwind (landing + dashboard)
