@@ -16,7 +16,7 @@ import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
 const USAGE = `
-scraper — ambil data video & link download (savetube.io & tiktokio.com)
+scraper — ambil data & link download: TikTok, Instagram, YouTube, Douyin, Spotify, inbox temporary
 
 Pakai:
   node src/cli.js <url> [url2 ...] [opsi]
