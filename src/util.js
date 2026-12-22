@@ -1,10 +1,9 @@
 /**
  * Name: Scraper Utilities
  * Creator: HammXD
- * Base: codeku.hammxd.my.id
- * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
- * Note: Error fix sendiri
+ * Code: https://raw.githubusercontent.com/hamzlinn/codeku-hammxd/main/src/util.js
+ * Saluran: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: error fix sendiri
  */
 
 /** Ekstrak semua atribut dari tag HTML jadi object */

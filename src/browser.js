@@ -1,10 +1,9 @@
 /**
- * Name: Headless Browser Helper
+ * Name: Browser Helper
  * Creator: HammXD
- * Base: codeku.hammxd.my.id
- * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
- * Note: Error fix sendiri
+ * Code: https://raw.githubusercontent.com/hamzlinn/codeku-hammxd/main/src/browser.js
+ * Saluran: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: error fix sendiri
  */
 
 import { existsSync, readdirSync } from "node:fs";

@@ -55,12 +55,12 @@ export default function OwnerPage() {
           <h2 className="font-mono text-sm text-muted-fg">Credit header</h2>
           <div className="code-dark mt-3 rounded-xl p-5 font-mono text-xs leading-relaxed">
             <code>{`/**
- * Name: Scraper Hub — Multi-platform Media Scraper
+ * Name: Scraper Hub
  * Creator: HammXD
  * Base: codeku.hammxd.my.id
- * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
- * Note: Error fix sendiri
+ * Code: https://codeku.hammxd.my.id
+ * Saluran: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: error fix sendiri
  */`}</code>
           </div>
           <Link href="/" className="mt-3 inline-block font-mono text-xs text-accent hover:underline">

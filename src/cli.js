@@ -3,9 +3,9 @@
  * Name: Scraper Hub CLI
  * Creator: HammXD
  * Base: codeku.hammxd.my.id
- * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
- * Note: Error fix sendiri
+ * Code: https://codeku.hammxd.my.id/snippet/cli-multi-provider
+ * Saluran: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: error fix sendiri
  */
 
 import { PROVIDERS, pickProvider } from "./providers.js";

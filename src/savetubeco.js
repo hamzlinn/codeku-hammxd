@@ -1,10 +1,10 @@
 /**
- * Name: SaveTube.co Scraper
+ * Name: SaveTube Scraper
  * Creator: HammXD
- * Base: codeku.hammxd.my.id
- * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
- * Note: Error fix sendiri
+ * Base: savetube(.)co
+ * Code: https://codeku.hammxd.my.id/snippet/youtube-scraper
+ * Saluran: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: error fix sendiri
  */
 
 import { createDecipheriv } from "node:crypto";
