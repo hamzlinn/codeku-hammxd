@@ -72,13 +72,21 @@ const STATS = [
   { label: "node", value: "≥18" },
 ];
 
-/* ---- Credits — edit array di sini kalau mau ubah ---- */
+/* ---- Credits — format header ala script komunitas ---- */
+const CREDITS_HEADER = `/**
+ * Name: Scraper Hub — Multi-platform Media Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb95b60HgZWVe8y3TM40
+ * Note: Error fix sendiri
+ */`;
+
 const CREDITS = {
   creator: { name: "HammXD", url: "https://github.com/hamzlinn" },
   base: { name: "codeku-hammxd", url: "https://github.com/hamzlinn/codeku-hammxd" },
   saluran: [
-    // tautan saluran: { name: "WhatsApp Channel", url: "https://..." }
-    { name: "Saluran (segera)", url: null },
+    { name: "WhatsApp Channel", url: "https://whatsapp.com/channel/0029Vb95b60HgZWVe8y3TM40" },
   ],
   sumber: [
     { name: "tiktokio.com", url: "https://tiktokio.com" },
@@ -210,7 +218,10 @@ export default function LandingPage() {
         <section className="border-t border-border bg-card">
           <div className="mx-auto max-w-5xl px-4 py-12">
             <h2 className="font-mono text-lg font-semibold">Credits</h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="mt-6">
+              <CodeBlock code={CREDITS_HEADER} label="credits.js" />
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-border bg-background p-5">
                 <p className="font-mono text-xs text-muted-fg">Creator</p>
                 <a

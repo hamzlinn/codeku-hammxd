@@ -1,5 +1,12 @@
 #!/usr/bin/env node
 /**
+ * Name: Scraper Hub — Multi-platform Media Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb95b60HgZWVe8y3TM40
+ * Note: Error fix sendiri
+ *
  * cli.js — Command line interface untuk scraper multi-provider.
  *
  * Contoh pakai:
