@@ -7,7 +7,7 @@ const NAV = [
 
 export function Header() {
   return (
-    <header className="border-b border-border/60 bg-background/80 backdrop-blur sticky top-0 z-10">
+    <header className="glass sticky top-0 z-10 border-x-0 border-t-0">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
@@ -20,7 +20,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-1.5 text-muted-fg transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-md px-3 py-1.5 text-muted-fg transition-colors hover:bg-white/10 hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -29,7 +29,7 @@ export function Header() {
             href="https://github.com/hamzlinn/codeku-hammxd"
             target="_blank"
             rel="noreferrer"
-            className="rounded-md px-3 py-1.5 text-muted-fg transition-colors hover:bg-muted hover:text-foreground"
+            className="rounded-md px-3 py-1.5 text-muted-fg transition-colors hover:bg-white/10 hover:text-foreground"
           >
             GitHub ↗
           </a>
@@ -41,7 +41,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/60 py-8">
+    <footer className="border-t border-white/10 py-8">
       <div className="mx-auto max-w-5xl px-4 font-mono text-xs text-muted-fg">
         <p>
           scraper-hub · Node.js ≥18 · core tanpa dependency · MIT ·{" "}

@@ -39,7 +39,7 @@ function ResultCard({ data }) {
   };
 
   return (
-    <section className="mt-8 rounded-xl border border-border bg-card p-5">
+    <section className="glass mt-8 rounded-2xl p-5">
       <div className="flex flex-col gap-5 sm:flex-row">
         {data.thumbnail && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -80,7 +80,7 @@ function ResultCard({ data }) {
         </div>
       </div>
 
-      <ul className="mt-5 divide-y divide-border/60 overflow-hidden rounded-lg border border-border">
+      <ul className="mt-5 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10">
         {data.links.map((link, i) => (
           <li
             key={i}
@@ -105,7 +105,7 @@ function ResultCard({ data }) {
             <button
               type="button"
               onClick={() => copy(link.url)}
-              className="w-fit rounded border border-border px-2 py-1 font-mono text-[10px] text-muted-fg transition-colors hover:border-accent/50 hover:text-accent"
+              className="w-fit rounded-lg border border-white/15 bg-white/5 px-2 py-1 font-mono text-[10px] text-muted-fg transition-colors hover:border-accent/50 hover:text-accent"
             >
               {copied === link.url ? "tersalin" : "salin"}
             </button>
@@ -197,13 +197,19 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
+    <div className="relative flex min-h-screen flex-col overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="blob blob-emerald h-96 w-96 -top-20 right-0" />
+        <div className="blob blob-blue h-80 w-80 top-1/2 -left-24" />
+      </div>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
-        <h1 className="font-mono text-xl font-bold">
-          Dashboard <span className="text-accent">scrape</span>
-        </h1>
+      <div className="relative flex flex-1 flex-col">
+        <Header />
+
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+          <h1 className="font-mono text-2xl font-bold">
+            Dashboard <span className="text-gradient">scrape</span>
+          </h1>
         <p className="mt-1 font-mono text-xs text-muted-fg">
           paste URL → provider dipilih otomatis → hasil + link download
         </p>
@@ -226,14 +232,14 @@ export default function DashboardPage() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://www.tiktok.com/@user/video/123"
-            className="w-full rounded-lg border border-border bg-card px-4 py-3 font-mono text-sm placeholder:text-muted-fg/50"
+            className="glass w-full rounded-xl px-4 py-3 font-mono text-sm placeholder:text-muted-fg/50"
           />
           <div className="flex flex-col gap-3 sm:flex-row">
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value)}
               aria-label="Provider"
-              className="rounded-lg border border-border bg-card px-3 py-2.5 font-mono text-xs"
+              className="glass rounded-xl px-3 py-2.5 font-mono text-xs"
             >
               {ALL_PROVIDERS.filter((o) => o.browser === false || browserEnabled).map(
                 (o) => (
@@ -246,7 +252,7 @@ export default function DashboardPage() {
             <button
               type="submit"
               disabled={loading || !url.trim()}
-              className="rounded-lg bg-accent px-6 py-2.5 font-mono text-sm font-semibold text-on-accent transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl bg-accent px-6 py-2.5 font-mono text-sm font-semibold text-on-accent shadow-[0_8px_30px_rgb(34,197,94,0.25)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
             >
               {loading ? "scraping…" : "scrape"}
             </button>
@@ -256,7 +262,7 @@ export default function DashboardPage() {
         {error && (
           <p
             role="alert"
-            className="mt-5 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 font-mono text-xs text-destructive"
+            className="glass mt-5 rounded-xl border-destructive/40 bg-destructive/10 px-4 py-3 font-mono text-xs text-destructive"
           >
             error: {error}
           </p>
@@ -273,7 +279,7 @@ export default function DashboardPage() {
         {history.length > 0 && (
           <section className="mt-10">
             <h2 className="font-mono text-xs text-muted-fg">riwayat (lokal)</h2>
-            <ul className="mt-3 divide-y divide-border/60 rounded-lg border border-border">
+            <ul className="mt-3 divide-y divide-white/10 rounded-xl glass">
               {history.map((h) => (
                 <li key={h.url} className="flex items-center gap-3 px-4 py-2.5">
                   <span className="rounded border border-accent/30 bg-accent/15 px-1.5 py-0.5 font-mono text-[10px] text-accent">
@@ -295,6 +301,7 @@ export default function DashboardPage() {
       </main>
 
       <Footer />
+      </div>
     </div>
   );
 }
