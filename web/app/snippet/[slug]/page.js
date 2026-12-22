@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Header, Footer } from "../../chrome.jsx";
 import CodeBlock from "../../CodeBlock.jsx";
-import { SNIPPETS, findSnippet, rawUrl } from "../../snippets.js";
+import { SNIPPETS, findSnippet } from "../../snippets.js";
 
 export function generateStaticParams() {
   return SNIPPETS.map((s) => ({ slug: s.slug }));
@@ -65,22 +65,7 @@ export default async function SnippetPage({ params }) {
         {/* Tombol aksi ala halaman snippet */}
         <div className="mt-5 flex flex-wrap gap-2 font-mono text-xs">
           <a
-            href={rawUrl(snippet.file)}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
-          >
-            Raw ↗
-          </a>
-          <a
-            href={rawUrl(snippet.file)}
-            download
-            className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
-          >
-            Download .js
-          </a>
-          <a
-            href="https://github.com/hamzlinn/codeku-hammxd/tree/main/src"
+            href="https://github.com/hamzlinn/codeku-hammxd/blob/main/src"
             target="_blank"
             rel="noreferrer"
             className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
@@ -89,9 +74,13 @@ export default async function SnippetPage({ params }) {
           </a>
         </div>
 
-        {/* Kode asli */}
+        {/* Kode asli — unduhan dibuat dari kode ter-embed (repo private-safe) */}
         <div className="mt-6">
-          <CodeBlock code={code} label={`src/${snippet.file}`} />
+          <CodeBlock
+            code={code}
+            label={`src/${snippet.file}`}
+            filename={snippet.file}
+          />
         </div>
 
         {/* Snippet lain */}
