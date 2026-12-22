@@ -153,8 +153,30 @@ savetube-scraper/
     ├── savetubeco.js   # provider savetube.co (YouTube)
     ├── instadlp.js     # provider instadlp.com (Instagram, tanpa browser)
     ├── spotify.js      # provider open.spotify.com (metadata, search, preview 30s)
+    ├── providers.js    # registry provider + auto-routing (dipakai CLI & web)
     └── cli.js          # command line interface (auto-routing provider)
+└── web/                # Scraper Hub — Next.js + Tailwind (landing + dashboard)
+    ├── app/page.js             # landing
+    ├── app/dashboard/page.js   # dashboard scrape interaktif
+    └── app/api/scrape/route.js # API: POST {url, provider} -> hasil scrape
 ```
+
+## Web: Scraper Hub
+
+Landing page + dashboard untuk menjalankan scraper dari browser.
+
+```bash
+cd web
+npm install
+npm run dev        # buka http://localhost:3000
+```
+
+- `POST /api/scrape` dengan JSON `{ "url": "...", "provider": "auto" }` →
+  hasil scrape (memakai module `src/` yang sama dengan CLI)
+- Dashboard: paste URL, pilih provider, lihat hasil + link download,
+  riwayat tersimpan lokal di browser
+- Design: Dark Mode (OLED) — terminal gelap + aksen hijau, Fira Code/Fira Sans
+  (design system dari UI UX Pro Max)
 
 ## Lisensi
 

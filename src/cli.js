@@ -8,18 +8,11 @@
  *   node src/cli.js "url" --provider savetube
  */
 
-import * as savetube from "./savetube.js";
-import * as tiktokio from "./tiktokio.js";
-import * as snapinsta from "./snapinsta.js";
-import * as savetubeco from "./savetubeco.js";
-import * as spotify from "./spotify.js";
-import * as instadlp from "./instadlp.js";
+import { PROVIDERS, pickProvider } from "./providers.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-
-const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify, instadlp };
 
 const USAGE = `
 scraper — ambil data video & link download (savetube.io & tiktokio.com)
@@ -71,33 +64,6 @@ function parseArgs(argv) {
     else opts.urls.push(a);
   }
   return opts;
-}
-
-/** Pilih provider untuk satu URL */
-function pickProvider(url, requested) {
-  if (requested !== "auto") {
-    const mod = PROVIDERS[requested];
-    if (!mod) {
-      throw new Error(
-        `provider tidak dikenal: "${requested}" (pilihan: ${Object.keys(PROVIDERS).join(", ")})`
-      );
-    }
-    if (!mod.canHandle(url)) {
-      throw new Error(`${requested} tidak mendukung URL: ${url}`);
-    }
-    return mod;
-  }
-  // auto: tiap platform ke provider spesialis nya
-  // instagram -> instadlp (plain fetch, metadata lengkap), fallback snapinsta
-  if (tiktokio.canHandle(url)) return tiktokio;
-  if (instadlp.canHandle(url)) return instadlp;
-  if (savetubeco.canHandle(url)) return savetubeco;
-  if (spotify.canHandle(url)) return spotify;
-  if (savetube.canHandle(url)) return savetube;
-  if (snapinsta.canHandle(url)) return snapinsta;
-  throw new Error(
-    `tidak ada provider yang mendukung URL: ${url} (didukung: tiktok.com, instagram.com, youtube.com, douyin.com, open.spotify.com)`
-  );
 }
 
 function printItem(item) {
