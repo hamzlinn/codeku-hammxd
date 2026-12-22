@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import { Header, Footer } from "../chrome.jsx";
 
-const PROVIDER_OPTIONS = [
-  { value: "auto", label: "auto (deteksi dari URL)" },
-  { value: "tiktokio", label: "tiktokio — TikTok" },
-  { value: "instadlp", label: "instadlp — Instagram" },
-  { value: "snapinsta", label: "snapinsta — Instagram (fallback)" },
-  { value: "savetubeco", label: "savetubeco — YouTube" },
-  { value: "savetube", label: "savetube — TikTok/Douyin" },
-  { value: "spotify", label: "spotify — metadata & preview" },
+const ALL_PROVIDERS = [
+  { value: "auto", label: "auto (deteksi dari URL)", browser: false },
+  { value: "tiktokio", label: "tiktokio — TikTok", browser: false },
+  { value: "instadlp", label: "instadlp — Instagram", browser: false },
+  { value: "savetubeco", label: "savetubeco — YouTube", browser: true },
+  { value: "savetube", label: "savetube — TikTok/Douyin", browser: false },
+  { value: "spotify", label: "spotify — metadata & preview", browser: false },
+  { value: "snapinsta", label: "snapinsta — Instagram (fallback)", browser: true },
 ];
 
 const HISTORY_KEY = "scraper-hub-history";
@@ -124,6 +124,7 @@ function ResultCard({ data }) {
 
 export default function DashboardPage() {
   const [url, setUrl] = useState("");
+  const [browserEnabled, setBrowserEnabled] = useState(true);
   const [provider, setProvider] = useState("auto");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -131,6 +132,21 @@ export default function DashboardPage() {
   const [history, setHistory] = useState([]);
 
   useEffect(() => {
+    // tanya server provider mana yang tersedia (di serverless, provider
+    // berbasis browser dinonaktifkan lewat env SCRAPER_DISABLE_BROWSER)
+    fetch("/api/scrape")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((info) => {
+        if (info && typeof info.browserEnabled === "boolean") {
+          setBrowserEnabled(info.browserEnabled);
+          // kalau user sudah memilih provider browser lalu server nonaktif,
+          // kembalikan ke auto supaya tidak mengirim request yang pasti gagal
+          setProvider((p) =>
+            info.browserEnabled ? p : ["savetubeco", "snapinsta"].includes(p) ? "auto" : p
+          );
+        }
+      })
+      .catch(() => {});
     try {
       const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]");
       if (Array.isArray(saved)) setHistory(saved.slice(0, 8));
@@ -191,6 +207,13 @@ export default function DashboardPage() {
         <p className="mt-1 font-mono text-xs text-muted-fg">
           paste URL → provider dipilih otomatis → hasil + link download
         </p>
+        {!browserEnabled && (
+          <p className="mt-3 rounded-lg border border-border bg-muted/50 px-3 py-2 font-mono text-[11px] leading-relaxed text-muted-fg">
+            mode serverless: provider berbasis browser (YouTube, snapinsta)
+            tidak tersedia di sini — jalankan secara lokal untuk provider
+            tersebut.
+          </p>
+        )}
 
         <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
           <label htmlFor="url" className="font-mono text-xs text-muted-fg">
@@ -212,11 +235,13 @@ export default function DashboardPage() {
               aria-label="Provider"
               className="rounded-lg border border-border bg-card px-3 py-2.5 font-mono text-xs"
             >
-              {PROVIDER_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
+              {ALL_PROVIDERS.filter((o) => o.browser === false || browserEnabled).map(
+                (o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                )
+              )}
             </select>
             <button
               type="submit"

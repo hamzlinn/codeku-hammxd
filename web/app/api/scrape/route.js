@@ -1,20 +1,11 @@
 import { NextResponse } from "next/server";
 import { pickProvider } from "../../../../src/providers.js";
-import { closeBrowser, getBrowser } from "../../../../src/browser.js";
+import { closeBrowser, isBrowserAvailable } from "../../../../src/browser.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 // batas aman untuk plan Hobby Vercel (maks 60 detik)
 export const maxDuration = 60;
-
-const SUPPORTED = [
-  "savetube",
-  "tiktokio",
-  "snapinsta",
-  "savetubeco",
-  "spotify",
-  "instadlp",
-];
 
 export async function POST(request) {
   let body;
@@ -48,5 +39,19 @@ export async function POST(request) {
 }
 
 export async function GET() {
-  return NextResponse.json({ providers: SUPPORTED });
+  // daftar provider + ketersediaan sesuai environment:
+  // provider berbasis browser nonaktif di serverless (SCRAPER_DISABLE_BROWSER=1)
+  const browserOk = isBrowserAvailable();
+  const providers = [
+    { id: "tiktokio", available: true, browser: false },
+    { id: "instadlp", available: true, browser: false },
+    { id: "savetube", available: true, browser: false },
+    { id: "spotify", available: true, browser: false },
+    { id: "savetubeco", available: browserOk, browser: true },
+    { id: "snapinsta", available: browserOk, browser: true },
+  ];
+  return NextResponse.json({
+    browserEnabled: browserOk,
+    providers,
+  });
 }

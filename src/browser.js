@@ -55,6 +55,14 @@ const LAUNCH_ARGS = [
   "--disable-blink-features=AutomationControlled",
 ];
 
+/**
+ * Apakah provider berbasis browser tersedia di environment ini?
+ * false saat SCRAPER_DISABLE_BROWSER=1 (serverless seperti Vercel/Ptero).
+ */
+export function isBrowserAvailable() {
+  return process.env.SCRAPER_DISABLE_BROWSER !== "1";
+}
+
 /** Launch browser sekali, dipakai ulang untuk semua request berikutnya */
 let browserPromise = null;
 
