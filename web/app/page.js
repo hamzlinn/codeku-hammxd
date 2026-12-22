@@ -78,7 +78,7 @@ const CREDITS_HEADER = `/**
  * Creator: HammXD
  * Base: codeku.hammxd.my.id
  * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb95b60HgZWVe8y3TM40
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
  * Note: Error fix sendiri
  */`;
 
@@ -86,7 +86,7 @@ const CREDITS = {
   creator: { name: "HammXD", url: "https://github.com/hamzlinn" },
   base: { name: "codeku-hammxd", url: "https://github.com/hamzlinn/codeku-hammxd" },
   saluran: [
-    { name: "WhatsApp Channel", url: "https://whatsapp.com/channel/0029Vb95b60HgZWVe8y3TM40" },
+    { name: "WhatsApp Channel", url: "https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N" },
   ],
   sumber: [
     { name: "tiktokio.com", url: "https://tiktokio.com" },

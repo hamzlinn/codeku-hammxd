@@ -4,7 +4,7 @@
  * Creator: HammXD
  * Base: codeku.hammxd.my.id
  * Code: https://github.com/hamzlinn/codeku-hammxd.git
- * Channel: https://whatsapp.com/channel/0029Vb95b60HgZWVe8y3TM40
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
  * Note: Error fix sendiri
  *
  * cli.js — Command line interface untuk scraper multi-provider.
