@@ -26,7 +26,7 @@ export default function CodeBlock({ code, label = "kode", filename = null }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = filename ?? label.replace(/[^\w.-]/g, "_") || "snippet.js";
+    a.download = filename ?? (label.replace(/[^\w.-]/g, "_") || "snippet.js");
     document.body.appendChild(a);
     a.click();
     a.remove();
