@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/", label: "Beranda" },
+  { href: "/", label: "Koleksi" },
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/owner", label: "Owner" },
 ];
 
 export function Header() {

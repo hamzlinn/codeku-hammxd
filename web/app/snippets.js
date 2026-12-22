@@ -1,0 +1,72 @@
+/**
+ * snippets.js — Registry koleksi snippet untuk halaman web.
+ * Tambah snippet baru = tambah entry di sini, halaman detail otomatis ada.
+ */
+
+export const SNIPPETS = [
+  {
+    slug: "tiktokio-scraper",
+    title: "TikTokio Scraper — TikTok Video & MP3",
+    file: "tiktokio.js",
+    desc: "Ambil link download TikTok: MP4 no-watermark, HD, watermark, dan MP3 via API tiktokio.com. Plain fetch, tanpa browser.",
+    tags: ["Scraper", "Downloader", "TikTok"],
+  },
+  {
+    slug: "instadlp-scraper",
+    title: "InstaDLP Scraper — Instagram Post & Reel",
+    file: "instadlp.js",
+    desc: "Metadata lengkap (caption, likes, uploader) + link download video/foto carousel lewat instadlp.com. Tanpa browser.",
+    tags: ["Scraper", "Downloader", "Instagram"],
+  },
+  {
+    slug: "youtube-scraper",
+    title: "SaveTube.co Scraper — YouTube MP4 & MP3",
+    file: "savetubeco.js",
+    desc: "Scrape savetube.co: payload terenkripsi AES-128-CBC di-dekrip murni, format video + MP3 lewat endpoint /download. Butuh Chromium.",
+    tags: ["Scraper", "AES", "YouTube"],
+  },
+  {
+    slug: "savetube-scraper",
+    title: "SaveTube.io Scraper — Douyin & TikTok",
+    file: "savetube.js",
+    desc: "Provider pertama kita: bedah API ajaxSearch savetube.io untuk MP4, MP4 HD, dan MP3 Douyin/TikTok.",
+    tags: ["Scraper", "Downloader", "Douyin"],
+  },
+  {
+    slug: "snapinsta-scraper",
+    title: "SnapInsta Scraper — Instagram (fallback)",
+    file: "snapinsta.js",
+    desc: "Lewati Cloudflare challenge pakai headless Chromium, decode packer base-N tanpa eval, foto semua ukuran + reel.",
+    tags: ["Scraper", "Chromium", "Instagram"],
+  },
+  {
+    slug: "spotify-scraper",
+    title: "Spotify Scraper — Metadata, Search & Preview 30s",
+    file: "spotify.js",
+    desc: "Search lewat halaman publik + metadata & preview 30 detik resmi dari embed. Tanpa download full-track.",
+    tags: ["Scraper", "Metadata", "Spotify"],
+  },
+  {
+    slug: "genmail-inbox",
+    title: "GenMail — Inbox Reader generator.email",
+    file: "genmail.js",
+    desc: "Baca inbox temporary generator.email: cookie session manual, redirect manual, auto-retry rate limit.",
+    tags: ["Scraper", "Inbox", "Email"],
+  },
+  {
+    slug: "cli-multi-provider",
+    title: "CLI Multi-Provider — satu perintah semua platform",
+    file: "cli.js",
+    desc: "Command line interface lengkap: auto-routing, batch, JSON/CSV export, retry rate-limit, search & inbox mode.",
+    tags: ["CLI", "Tools"],
+  },
+];
+
+export function findSnippet(slug) {
+  return SNIPPETS.find((s) => s.slug === slug);
+}
+
+/** URL raw file di GitHub */
+export function rawUrl(file) {
+  return `https://raw.githubusercontent.com/hamzlinn/codeku-hammxd/main/src/${file}`;
+}
