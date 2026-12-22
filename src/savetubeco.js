@@ -1,23 +1,10 @@
 /**
- * savetubeco.js — Provider untuk savetube.co (downloader YouTube).
- *
- * Alur API (dibedah dari web savetube.co, Next.js):
- *   1. GET  https://media.savetube.vip/api/random-cdn
- *      -> { cdn: "cdnXXX.savetube.vip" }  (server rotasi)
- *   2. POST https://{cdn}/v2/info      (JSON { url })
- *      -> { data: "<base64>" }  TERENKRIPSI:
- *         base64 -> bytes, 16 byte pertama = IV, sisanya ciphertext AES-128-CBC.
- *         Key (hex) di-assemble dari string obfuscate di chunk JS:
- *         "C5D58EF67A" + "7584E4A29F" + "6C35BBC4EB" + "12"
- *      -> hasil decrypt: JSON metadata (title, thumbnail, duration, formats)
- *   3. POST https://{cdn}/download     (JSON { downloadType, quality, key })
- *      -> { data: { downloadUrl } }  untuk format yang url-nya belum diisi
- *         (mis. MP3, kualitas tinggi).
- *
- * Catatan penting: request CDN ditolak kalau dikirim langsung (curl/fetch
- * di luar browser) — server memvalidasi fingerprint klien. Karena itu
- * semua request dijalankan dari DALAM halaman browser headless
- * (page.evaluate) supaya mewarisi TLS/session browser asli.
+ * Name: SaveTube.co Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { createDecipheriv } from "node:crypto";

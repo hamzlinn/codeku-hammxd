@@ -1,21 +1,10 @@
 /**
- * genmail.js — Provider untuk generator.email (temporary email inbox reader).
- *
- * Alur API (dibedah dari web generator.email):
- *   1. GET https://generator.email/  -> dapat cookie session
- *   2. GET https://generator.email/<domain>/<local-part>  (bawa cookie)
- *      -> 302 ke /inbox8/ yang me-render inbox alamat tersebut server-side
- *      -> alamat aktif terlihat di `renderedCtx="<domain>\/<local>"`
- *   3. Daftar pesan ada di <div id="email-table" class="g8r email-table-mb">
- *   4. Isi satu pesan: GET path yang sama + `?src=<mid>`
- *      (dipakai web asli nya lewat fetch(location.pathname+'?src='+mid))
- *
- * Catatan: ini pembaca inbox PUBLIK milik layanan email temporary —
- * inbox tanpa password memang bisa dilihat siapa pun lewat web mereka.
- * Parser baris dibuat generik; struktur baris diambil best-effort.
- *
- * Rate limit: situs sesekali mengembalikan respon kosong bila request
- * terlalu cepat — modul ini otomatis retry dengan jeda.
+ * Name: GenMail Inbox Reader
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { stripHtml, decodeAmp, scrapeMany } from "./util.js";

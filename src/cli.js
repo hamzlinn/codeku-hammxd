@@ -1,18 +1,11 @@
 #!/usr/bin/env node
 /**
- * Name: Scraper Hub — Multi-platform Media Scraper
+ * Name: Scraper Hub CLI
  * Creator: HammXD
  * Base: codeku.hammxd.my.id
  * Code: https://github.com/hamzlinn/codeku-hammxd.git
  * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
  * Note: Error fix sendiri
- *
- * cli.js — Command line interface untuk scraper multi-provider.
- *
- * Contoh pakai:
- *   node src/cli.js "https://www.tiktok.com/@user/video/123"
- *   node src/cli.js "url1" "url2" --json hasil.json --csv hasil.csv
- *   node src/cli.js "url" --provider savetube
  */
 
 import { PROVIDERS, pickProvider } from "./providers.js";

@@ -1,13 +1,10 @@
 /**
- * browser.js — Helper browser headless (Playwright) untuk situs yang
- * dilindungi Cloudflare challenge, seperti snapinsta.to.
- *
- * Butuh:
- *   1. package `playwright-core` (tanpa download browser)
- *   2. binary Chromium, dicari otomatis di urutan ini:
- *      - env SNAPINSTA_CHROME_PATH / CHROME_PATH
- *      - ~/.cache/ms-playwright/chromium-123/chrome-linux/chrome  (hasil `playwright install chromium`)
- *      - `which chromium|chromium-browser|google-chrome`
+ * Name: Headless Browser Helper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { existsSync, readdirSync } from "node:fs";

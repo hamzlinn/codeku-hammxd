@@ -1,14 +1,10 @@
 /**
- * tiktokio.js — Client untuk API tiktokio.com
- *
- * Alur API (dibedah dari https://tiktokio.com/api-tik/app):
- *   POST https://tiktokio.com/api-tik/html
- *   Content-Type: application/json
- *   body: { "vid": "<url video tiktok>", "prefix": "tiktokio.com" }
- *   -> response text/html berisi judul, thumbnail, dan link download.
- *
- * Endpoint /api-tik/profile/html (per akun) saat ini mengembalikan 404,
- * jadi belum didukung di sini.
+ * Name: TikTokio Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { stripHtml, decodeAmp, parseAttrs, scrapeMany, withRateLimitRetry } from "./util.js";

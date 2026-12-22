@@ -1,5 +1,10 @@
 /**
- * util.js — Utilitas bersama untuk semua provider scraper.
+ * Name: Scraper Utilities
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 /** Ekstrak semua atribut dari tag HTML jadi object */

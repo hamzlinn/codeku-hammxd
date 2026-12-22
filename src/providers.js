@@ -1,7 +1,10 @@
 /**
- * providers.js — Registry semua provider + auto-routing.
- * Dipakai bersama oleh CLI (src/cli.js) dan web API (web/app/api/scrape/route.js)
- * supaya logika pemilihan provider nggak dobel.
+ * Name: Provider Registry & Auto-Routing
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import * as savetube from "./savetube.js";

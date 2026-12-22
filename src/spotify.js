@@ -1,20 +1,10 @@
 /**
- * spotify.js — Provider untuk open.spotify.com (metadata & search).
- *
- * CATATAN BATASAN: Spotify tidak menyediakan download audio full-track
- * (audio nya di-DRM). Yang disediakan di sini hanya data publik:
- *   - metadata track/album/playlist/artist/episode (judul, artis, album,
- *     tanggal rilis, durasi, cover art)
- *   - link PREVIEW MP3 30 detik yang Spotify sediakan secara publik
- *   - pencarian lewat halaman search publik (headless browser)
- * Tidak ada dan tidak akan ada fitur download full-track di sini.
- *
- * Cara kerja:
- *   1. Metadata: GET https://open.spotify.com/embed/{type}/{id}
- *      -> JSON __NEXT_DATA__ -> props.pageProps.state.data.entity
- *      (plain fetch, tidak butuh browser)
- *   2. Search: buka https://open.spotify.com/search/{query} di Chromium
- *      headless, ekstrak link hasil dari DOM (halaman nya client-rendered)
+ * Name: Spotify Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { stripHtml, scrapeMany } from "./util.js";

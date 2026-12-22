@@ -1,16 +1,10 @@
 /**
- * instadlp.js — Provider untuk instadlp.com (downloader Instagram).
- *
- * Alur API (dibedah dari /static/site.js):
- *   1. GET https://instadlp.com/api/info?url=<ig_url>
- *      -> JSON: metadata lengkap (title, caption, uploader, likes, comments,
- *         duration, thumbnail) + daftar items (carousel/video/foto)
- *      -> items[].url biasanya kosong
- *   2. GET https://instadlp.com/api/download?url=<ig_url>&index=<n>
- *      -> HTML berisi <a href="..."> dengan link CDN Instagram langsung
- *
- * Plain fetch, tanpa browser. Note: story tidak didukung situs nya
- * (butuh login Instagram).
+ * Name: InstaDLP Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { stripHtml, decodeAmp, scrapeMany } from "./util.js";

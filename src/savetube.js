@@ -1,10 +1,10 @@
 /**
- * savetube.js — Client untuk API savetube.io
- *
- * Alur API (dibedah dari web savetube.io):
- *   1. POST https://savetube.io/api/ajaxSearch  (form-urlencoded: q=<url>&lang=<lang>)
- *      -> response JSON: { status: "ok", data: "<html berisi data video & link>" }
- *   2. HTML di `data` diparse jadi object terstruktur di sini.
+ * Name: SaveTube.io Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { stripHtml, decodeAmp, parseAttrs, scrapeMany, withRateLimitRetry } from "./util.js";

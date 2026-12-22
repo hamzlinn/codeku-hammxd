@@ -1,21 +1,10 @@
 /**
- * snapinsta.js — Provider untuk snapinsta.to (downloader Instagram).
- *
- * Situs ini dilindungi Cloudflare challenge, jadi scrape dilakukan lewat
- * browser headless (Playwright). Alur API (dibedah dari halaman web):
- *
- *   1. POST https://snapinsta.to/api/userverify   (form: url=<ig_url>)
- *      -> { success: true, token: "JWT...." }  (cftoken, umur ~5 menit)
- *   2. POST https://snapinsta.to/api/ajaxSearch
- *      (form: q=<ig_url>&t=media&v=v2&lang=en&cftoken=<JWT>)
- *      -> { status: "ok", data: "<javascript ter-obfuscate>" }
- *   3. JS di `data` berupa packer (base-N decode) yang kalau di-eval akan
- *      mengisi #search-result dengan HTML download links.
- *      Di sini packer di-decode MURNI dengan JS, tanpa eval.
- *   4. HTML hasil decode diparse jadi data terstruktur.
- *
- * Semua request API dijalankan dari dalam halaman (page.evaluate) supaya
- * mewarisi cookie cf_clearance dari browser.
+ * Name: SnapInsta Scraper
+ * Creator: HammXD
+ * Base: codeku.hammxd.my.id
+ * Code: https://github.com/hamzlinn/codeku-hammxd.git
+ * Channel: https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N
+ * Note: Error fix sendiri
  */
 
 import { stripHtml, decodeAmp, scrapeMany } from "./util.js";
