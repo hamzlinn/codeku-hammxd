@@ -1,9 +1,11 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/", label: "Koleksi" },
+  { href: "/", label: "Kode" },
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/request", label: "Request" },
   { href: "/owner", label: "Owner" },
+  { href: "/api-docs", label: "API" },
 ];
 
 export function Header() {
@@ -12,16 +14,16 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
-          className="font-mono text-sm font-semibold tracking-tight text-accent"
+          className="font-mono text-sm font-bold tracking-tight"
         >
-          ~/scraper-hub
+          HAMMXD CODE
         </Link>
-        <nav className="flex gap-1 font-mono text-xs">
+        <nav className="flex gap-1 text-sm">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-1.5 text-muted-fg transition-colors hover:bg-background hover:text-foreground"
+              className="rounded-lg px-3 py-1.5 text-muted-fg transition-colors hover:bg-background hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -30,7 +32,7 @@ export function Header() {
             href="https://github.com/hamzlinn/codeku-hammxd"
             target="_blank"
             rel="noreferrer"
-            className="rounded-md px-3 py-1.5 text-muted-fg transition-colors hover:bg-background hover:text-foreground"
+            className="rounded-lg px-3 py-1.5 text-muted-fg transition-colors hover:bg-background hover:text-foreground"
           >
             GitHub ↗
           </a>
@@ -43,9 +45,9 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="border-t border-border py-8">
-      <div className="mx-auto max-w-5xl px-4 font-mono text-xs text-muted-fg">
+      <div className="mx-auto max-w-5xl px-4 text-xs text-muted-fg">
         <p>
-          scraper-hub · Node.js ≥18 · core tanpa dependency · MIT ·{" "}
+          HAMMXD CODE · Node.js ≥18 · core tanpa dependency · MIT ·{" "}
           <a
             className="text-accent hover:underline"
             href="https://github.com/hamzlinn/codeku-hammxd"

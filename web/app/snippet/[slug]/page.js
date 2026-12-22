@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Header, Footer } from "../../chrome.jsx";
 import CodeBlock from "../../CodeBlock.jsx";
+import ShareButton from "../../ShareButton.jsx";
 import { SNIPPETS, findSnippet } from "../../snippets.js";
 
 export function generateStaticParams() {
@@ -64,6 +65,15 @@ export default async function SnippetPage({ params }) {
 
         {/* Tombol aksi ala halaman snippet */}
         <div className="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+          <a
+            href={`/raw/${snippet.slug}`}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+          >
+            View Raw ↗
+          </a>
+          <ShareButton />
           <a
             href="https://github.com/hamzlinn/codeku-hammxd/blob/main/src"
             target="_blank"
