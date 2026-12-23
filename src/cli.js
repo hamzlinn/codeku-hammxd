@@ -11,6 +11,9 @@
 import { PROVIDERS, pickProvider } from "./providers.js";
 import * as genmail from "./genmail.js";
 import * as robloxstalk from "./robloxstalk.js";
+import * as genshinstalk from "./genshinstalk.js";
+import * as mcstalk from "./mcstalk.js";
+import * as valorantstalk from "./valorantstalk.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
@@ -30,7 +33,12 @@ Opsi:
   --lang <kode>       bahasa request savetube (default: en)
   --search "<query>"  cari di Spotify (metadata: track/album/artist/playlist)
   --mail <alamat>     baca inbox temporary generator.email
-  --roblox <username> stalk profil publik Roblox (contoh: nama@somoj.com)
+  --roblox <username> stalk profil publik Roblox
+  --genshin <uid>     stalk profil Genshin Impact (UID)
+  --hsr <uid>         stalk profil Honkai: Star Rail (UID)
+  --mc <username>     stalk akun Minecraft (skin, uuid)
+  --mcserver <addr>   cek status server Minecraft (contoh: hypixel.net)
+  --valo <nama#tag>   stalk rank Valorant (butuh env HENRIK_API_KEY) (contoh: nama@somoj.com)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -55,6 +63,11 @@ function parseArgs(argv) {
     search: null,
     mail: null,
     roblox: null,
+    genshin: null,
+    hsr: null,
+    mc: null,
+    mcserver: null,
+    valo: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -68,6 +81,11 @@ function parseArgs(argv) {
     else if (a === "--search") opts.search = argv[++i];
     else if (a === "--mail") opts.mail = argv[++i];
     else if (a === "--roblox") opts.roblox = argv[++i];
+    else if (a === "--genshin") opts.genshin = argv[++i];
+    else if (a === "--hsr") opts.hsr = argv[++i];
+    else if (a === "--mc") opts.mc = argv[++i];
+    else if (a === "--mcserver") opts.mcserver = argv[++i];
+    else if (a === "--valo") opts.valo = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -93,9 +111,81 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.valo)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
+  }
+
+  // mode stalk genshin / hsr
+  if (opts.genshin !== null || opts.hsr !== null) {
+    const uid = opts.genshin ?? opts.hsr;
+    if (typeof uid !== "string" || uid === "") {
+      console.error("Error: --genshin/--hsr butuh UID, contoh: --genshin 700378771");
+      process.exit(1);
+    }
+    const game = opts.genshin !== null ? "genshin" : "hsr";
+    console.log(`Stalking UID ${uid} (${game}) ...`);
+    const r = await genshinstalk.stalk(uid, { game });
+    console.log(`Nickname   : ${r.nickname} (level ${r.level ?? "?"})`);
+    if (r.signature) console.log(`Signature  : ${r.signature.slice(0, 100)}`);
+    if (r.worldLevel != null) console.log(`World Level: ${r.worldLevel}`);
+    if (r.achievements != null) console.log(`Achievement: ${r.achievements}`);
+    if (r.spiralAbyss) console.log(`Abyss      : ${r.spiralAbyss}`);
+    if (r.simulatedUniverse) console.log(`SU         : ${r.simulatedUniverse}`);
+    console.log(`Region     : ${r.region ?? "?"}`);
+    if (r.avatarUrl) console.log(`Avatar     : ${r.avatarUrl}`);
+    await closeBrowser();
+    return;
+  }
+
+  // mode stalk minecraft (akun)
+  if (opts.mc !== null) {
+    if (typeof opts.mc !== "string" || opts.mc === "") {
+      console.error('Error: --mc butuh username, contoh: --mc "Notch"');
+      process.exit(1);
+    }
+    console.log(`Stalking ${opts.mc} ...`);
+    const r = await mcstalk.stalk(opts.mc);
+    console.log(`Username : ${r.username}`);
+    console.log(`UUID     : ${r.uuidDashed}`);
+    console.log(`Skin     : ${r.skinUrl}`);
+    if (r.capeUrl) console.log(`Cape     : ${r.capeUrl}`);
+    console.log(`Avatar   : ${r.avatarUrl}`);
+    await closeBrowser();
+    return;
+  }
+
+  // mode cek server minecraft
+  if (opts.mcserver !== null) {
+    if (typeof opts.mcserver !== "string" || opts.mcserver === "") {
+      console.error('Error: --mcserver butuh alamat, contoh: --mcserver "hypixel.net"');
+      process.exit(1);
+    }
+    console.log(`Cek server ${opts.mcserver} ...`);
+    const r = await mcstalk.server(opts.mcserver);
+    console.log(`Online  : ya`);
+    console.log(`Pemain  : ${r.players}`);
+    console.log(`Versi   : ${r.version ?? "?"} (${r.software ?? "?"})`);
+    if (r.motd) console.log(`MOTD    : ${r.motd.replace(/\n/g, " | ")}`);
+    await closeBrowser();
+    return;
+  }
+
+  // mode stalk valorant
+  if (opts.valo !== null) {
+    if (typeof opts.valo !== "string" || opts.valo === "") {
+      console.error('Error: --valo butuh Nama#TAG, contoh: --valo "TenZ#HAI"');
+      process.exit(1);
+    }
+    console.log(`Stalking ${opts.valo} ...`);
+    const r = await valorantstalk.stalk(opts.valo);
+    console.log(`Nama    : ${r.account.name}#${r.account.tag} (region ${r.account.region})`);
+    console.log(`Level   : ${r.account.level ?? "?"}`);
+    console.log(`Rank    : ${r.rank.current ?? "?"} (${r.rank.rr ?? 0} RR)`);
+    if (r.rank.peak) console.log(`Peak    : ${r.rank.peak}`);
+    if (r.account.cardUrl) console.log(`Card    : ${r.account.cardUrl}`);
+    await closeBrowser();
+    return;
   }
 
   // mode stalk roblox

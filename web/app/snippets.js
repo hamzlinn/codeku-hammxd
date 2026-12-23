@@ -60,6 +60,27 @@ export const SNIPPETS = [
     desc: "Stalk profil publik Roblox: identitas, bio, tanggal gabung, status ban, temen/followers, grup, dan avatar.",
     tags: ["Stalk", "Roblox", "Profil"],
   },
+  {
+    slug: "genshin-stalk",
+    title: "Genshin & Star Rail Stalk — Profil Player",
+    file: "genshinstalk.js",
+    desc: "Stalk profil publik Genshin Impact / Star Rail via enka.network: nickname, level, signature, achievement, abyss, avatar.",
+    tags: ["Stalk", "Genshin", "Star Rail"],
+  },
+  {
+    slug: "minecraft-stalk",
+    title: "Minecraft Stalk — Akun & Server",
+    file: "mcstalk.js",
+    desc: "Stalk akun Minecraft (UUID, skin, cape) via Mojang API + cek status server (pemain, MOTD, versi) via mcsrvstat.",
+    tags: ["Stalk", "Minecraft", "Server"],
+  },
+  {
+    slug: "valorant-stalk",
+    title: "Valorant Stalk — Rank & MMR",
+    file: "valorantstalk.js",
+    desc: "Stalk rank Valorant via API henrikdev: level, rank saat ini, RR, peak rank, card. Butuh API key gratis (env HENRIK_API_KEY).",
+    tags: ["Stalk", "Valorant", "MMR"],
+  },
 ];
 
 export function findSnippet(slug) {
