@@ -87,6 +87,13 @@ export const SNIPPETS = [
     desc: "Ambil video multi-kualitas (270p-720p, m3u8) dan foto dari status X/Twitter via API publik FixTweet, plus statistik tweet.",
     tags: ["Scraper", "Downloader", "X"],
   },
+  {
+    slug: "mediafire-downloader",
+    title: "MediaFire Downloader — Direct Link Resolver",
+    file: "mediafire.js",
+    desc: "Resolusi link download langsung dari halaman file MediaFire: nama file, ukuran, direct link. File yang di-flag malware diberi pesan jelas.",
+    tags: ["Downloader", "MediaFire", "File"],
+  },
 ];
 
 export function findSnippet(slug) {
