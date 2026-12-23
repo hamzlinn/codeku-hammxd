@@ -16,6 +16,7 @@ import * as mcstalk from "./mcstalk.js";
 import * as iqc from "./iqc.js";
 import * as amfinder from "./amfinder.js";
 import * as kickstalk from "./kickstalk.js";
+import * as igwatcher from "./igwatcher.js";
 import * as xtweet from "./xtweet.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
@@ -45,6 +46,7 @@ Opsi:
   --out <file>        path output untuk --iqc (default: iqc-<timestamp>.png)
   --amfinder <url>    cari link preset Alight Motion dari video TikTok
   --kick <slug|url>   stalk channel Kick (followers, live, sosmed)
+  --igwatch <user>    stalk IG publik: profil, posts, stories (via igwatcher)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -77,6 +79,7 @@ function parseArgs(argv) {
     out: null,
     amfinder: null,
     kick: null,
+    igwatch: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -98,6 +101,7 @@ function parseArgs(argv) {
     else if (a === "--out") opts.out = argv[++i];
     else if (a === "--amfinder") opts.amfinder = argv[++i];
     else if (a === "--kick") opts.kick = argv[++i];
+    else if (a === "--igwatch") opts.igwatch = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -123,7 +127,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick && !opts.igwatch)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -235,6 +239,25 @@ async function main() {
     } else {
       console.log(`Status    : offline${r.recentCategories.length ? ` | kategori terakhir: ${r.recentCategories.join(", ")}` : ""}`);
     }
+    await closeBrowser();
+    return;
+  }
+
+  // mode igwatcher
+  if (opts.igwatch !== null && opts.igwatch !== undefined) {
+    if (typeof opts.igwatch !== "string" || opts.igwatch === "") {
+      console.error('Error: --igwatch butuh username, contoh: --igwatch "instagram"');
+      process.exit(1);
+    }
+    console.log(`Stalking IG ${opts.igwatch} ...`);
+    const r = await igwatcher.scrape(opts.igwatch);
+    const p = r.profile ?? {};
+    console.log(`Akun     : ${p.username ?? r.query}${p.verified ? " ✓" : ""}`);
+    if (p.followers) console.log(`Followers: ${Number(p.followers).toLocaleString("id-ID")}`);
+    if (p.private != null) console.log(`Private  : ${p.private ? "ya" : "tidak"}`);
+    console.log(`Posts    : ${r.live.posts} media | Stories: ${r.live.stories ?? "-"}`);
+    for (const l of r.links.slice(0, 8)) console.log(`  - [${l.type}] ${l.label} ${l.url.slice(0, 60)}`);
+    if (r.links.length > 8) console.log(`  ... +${r.links.length - 8} lagi`);
     await closeBrowser();
     return;
   }
