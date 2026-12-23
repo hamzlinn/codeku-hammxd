@@ -77,8 +77,8 @@ export const SNIPPETS = [
     slug: "iqc",
     title: "IQC — iPhone Fake Chat Generator",
     file: "iqc.js",
-    desc: "Generate gambar fake chat iPhone dari teks + jam. Format input ala bot: teks, atau teks|12:23. Output PNG 941x1671.",
-    tags: ["Canvas", "IQC", "Fake Chat"],
+    desc: "Generate fake chat iMessage (dark mode): single atau multi-bubble (me:/them:), output SVG self-contained — tanpa API eksternal, tanpa dependency.",
+    tags: ["Canvas", "IQC", "Fake Chat", "SVG"],
   },
 ];
 
