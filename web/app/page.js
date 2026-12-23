@@ -9,7 +9,7 @@ export const metadata = {
   title: "HammXD Code — Kumpulan snippet scraper",
 };
 
-/** Baca 12 baris pertama tiap file untuk thumbnail kartu */
+/** Baca preview kode tiap file: lewati header credit, ambil kode aslinya */
 async function withPreviews(snippets) {
   return Promise.all(
     snippets.map(async (s) => {
@@ -19,7 +19,9 @@ async function withPreviews(snippets) {
           path.join(process.cwd(), "..", "src", s.file),
           "utf8"
         );
-        preview = code.split("\n").slice(0, 14);
+        // buang blok komentar header credit di awal file
+        const body = code.replace(/^\/\*\*[\s\S]*?\*\/\s*/, "");
+        preview = body.split("\n").filter((l) => l.trim()).slice(0, 14);
       } catch {
         /* file tidak terbaca: thumbnail kosong */
       }
