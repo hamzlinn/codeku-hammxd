@@ -115,6 +115,13 @@ export const SNIPPETS = [
     desc: "Stalk IG publik lewat REST API igwatcher: profil, posts (carousel + video), stories, highlights. Signature sha256 ala frontend mereka, token page dari HTML.",
     tags: ["Stalk", "Instagram", "Stories"],
   },
+  {
+    slug: "ytdlp-tracker",
+    title: "yt-dlp Release Tracker",
+    file: "ytdlp.js",
+    desc: "Lacak rilis terbaru yt-dlp via GitHub API: versi, tanggal, changelog, dan link unduhan Windows/Linux/macOS.",
+    tags: ["Scraper", "GitHub", "yt-dlp"],
+  },
 ];
 
 export function findSnippet(slug) {

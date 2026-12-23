@@ -17,6 +17,7 @@ import * as iqc from "./iqc.js";
 import * as amfinder from "./amfinder.js";
 import * as kickstalk from "./kickstalk.js";
 import * as igwatcher from "./igwatcher.js";
+import * as ytdlp from "./ytdlp.js";
 import * as xtweet from "./xtweet.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
@@ -47,6 +48,7 @@ Opsi:
   --amfinder <url>    cari link preset Alight Motion dari video TikTok
   --kick <slug|url>   stalk channel Kick (followers, live, sosmed)
   --igwatch <user>    stalk IG publik: profil, posts, stories (via igwatcher)
+  --ytdlp [n]         rilis yt-dlp terbaru (versi, changelog, link unduhan)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -80,6 +82,7 @@ function parseArgs(argv) {
     amfinder: null,
     kick: null,
     igwatch: null,
+    ytdlp: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -102,6 +105,7 @@ function parseArgs(argv) {
     else if (a === "--amfinder") opts.amfinder = argv[++i];
     else if (a === "--kick") opts.kick = argv[++i];
     else if (a === "--igwatch") opts.igwatch = argv[++i];
+    else if (a === "--ytdlp") opts.ytdlp = argv[++i] ?? "1";
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -127,7 +131,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick && !opts.igwatch)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick && !opts.igwatch && opts.ytdlp === null)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -238,6 +242,23 @@ async function main() {
       for (const l of r.links) console.log(`  - [${l.type} ${l.quality}] ${l.url.slice(0, 80)}`);
     } else {
       console.log(`Status    : offline${r.recentCategories.length ? ` | kategori terakhir: ${r.recentCategories.join(", ")}` : ""}`);
+    }
+    await closeBrowser();
+    return;
+  }
+
+  // mode yt-dlp release tracker
+  if (opts.ytdlp !== null && opts.ytdlp !== undefined) {
+    const count = Number(opts.ytdlp) || 1;
+    console.log(`Mengambil ${count} rilis yt-dlp terbaru ...`);
+    const r = await ytdlp.latest({ count });
+    for (const rel of r.releases) {
+      console.log(`\n[yt-dlp ${rel.version}] ${rel.publishedAt?.slice(0, 10) ?? ""}`);
+      for (const d of rel.downloads) console.log(`  - ${d.name} (${d.size}) ${d.url.slice(0, 60)}...`);
+      if (rel.changelog.length) {
+        console.log("  changelog:");
+        for (const c of rel.changelog.slice(0, 5)) console.log(`    ${c.slice(0, 90)}`);
+      }
     }
     await closeBrowser();
     return;
