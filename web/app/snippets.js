@@ -101,6 +101,13 @@ export const SNIPPETS = [
     desc: "Resolusi link download langsung dari halaman file MediaFire: nama file, ukuran, direct link. File yang di-flag malware diberi pesan jelas.",
     tags: ["Downloader", "MediaFire", "File"],
   },
+  {
+    slug: "kick-stalker",
+    title: "Kick Stalker — Channel & Live Stream",
+    file: "kickstalk.js",
+    desc: "Stalk channel Kick: followers, bio, sosmed, status live (judul, penonton, kategori), dan link stream m3u8 saat live.",
+    tags: ["Stalk", "Kick", "Live"],
+  },
 ];
 
 export function findSnippet(slug) {

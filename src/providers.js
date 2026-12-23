@@ -12,10 +12,11 @@ import * as snapinsta from "./snapinsta.js";
 import * as savetubeco from "./savetubeco.js";
 import * as spotify from "./spotify.js";
 import * as instadlp from "./instadlp.js";
+import * as kickstalk from "./kickstalk.js";
 import * as xtweet from "./xtweet.js";
 import * as mediafire from "./mediafire.js";
 
-export const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify, instadlp, xtweet, mediafire };
+export const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify, instadlp, xtweet, mediafire, kickstalk };
 
 /**
  * Pilih provider untuk satu URL.
@@ -44,6 +45,7 @@ export function pickProvider(url, requested = "auto") {
   if (instadlp.canHandle(url)) return instadlp;
   if (savetubeco.canHandle(url)) return savetubeco;
   if (spotify.canHandle(url)) return spotify;
+  if (kickstalk.canHandle(url)) return kickstalk;
   if (savetube.canHandle(url)) return savetube;
   if (snapinsta.canHandle(url)) return snapinsta;
   throw new Error(

@@ -15,6 +15,7 @@ import * as genshinstalk from "./genshinstalk.js";
 import * as mcstalk from "./mcstalk.js";
 import * as iqc from "./iqc.js";
 import * as amfinder from "./amfinder.js";
+import * as kickstalk from "./kickstalk.js";
 import * as xtweet from "./xtweet.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
@@ -43,6 +44,7 @@ Opsi:
   --iqc "teks|12:23"  generate fake chat iPhone (IQC) — simpan PNG
   --out <file>        path output untuk --iqc (default: iqc-<timestamp>.png)
   --amfinder <url>    cari link preset Alight Motion dari video TikTok
+  --kick <slug|url>   stalk channel Kick (followers, live, sosmed)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -74,6 +76,7 @@ function parseArgs(argv) {
     iqc: null,
     out: null,
     amfinder: null,
+    kick: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -94,6 +97,7 @@ function parseArgs(argv) {
     else if (a === "--iqc") opts.iqc = argv[++i];
     else if (a === "--out") opts.out = argv[++i];
     else if (a === "--amfinder") opts.amfinder = argv[++i];
+    else if (a === "--kick") opts.kick = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -119,7 +123,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -207,6 +211,30 @@ async function main() {
     console.log(`Author    : ${r.video.author ?? "?"}`);
     console.log(`Preset    : ${r.found} buah`);
     for (const p of r.presets) console.log(`  - ${p.url}`);
+    await closeBrowser();
+    return;
+  }
+
+  // mode kick stalker
+  if (opts.kick !== null && opts.kick !== undefined) {
+    if (typeof opts.kick !== "string" || opts.kick === "") {
+      console.error('Error: --kick butuh slug, contoh: --kick "xqc"');
+      process.exit(1);
+    }
+    console.log(`Stalking ${opts.kick} ...`);
+    const r = await kickstalk.stalk(opts.kick);
+    console.log(`Channel   : ${r.channel.username}${r.channel.verified ? " ✓" : ""}`);
+    console.log(`Followers : ${r.channel.followers?.toLocaleString("id-ID") ?? "?"}`);
+    if (r.channel.bio) console.log(`Bio       : ${r.channel.bio.slice(0, 100)}`);
+    const soc = Object.entries(r.socials).filter(([, v]) => v);
+    if (soc.length) console.log(`Sosmed    : ${soc.map(([k, v]) => `${k}: ${v}`).join(" | ")}`);
+    if (r.live) {
+      console.log(`LIVE      : ${r.livestream.title}`);
+      console.log(`Penonton  : ${r.livestream.viewers} | Kategori: ${r.livestream.categories.join(", ")}`);
+      for (const l of r.links) console.log(`  - [${l.type} ${l.quality}] ${l.url.slice(0, 80)}`);
+    } else {
+      console.log(`Status    : offline${r.recentCategories.length ? ` | kategori terakhir: ${r.recentCategories.join(", ")}` : ""}`);
+    }
     await closeBrowser();
     return;
   }
