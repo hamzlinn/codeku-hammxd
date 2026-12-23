@@ -13,7 +13,6 @@ import * as genmail from "./genmail.js";
 import * as robloxstalk from "./robloxstalk.js";
 import * as genshinstalk from "./genshinstalk.js";
 import * as mcstalk from "./mcstalk.js";
-import * as valorantstalk from "./valorantstalk.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
@@ -38,7 +37,6 @@ Opsi:
   --hsr <uid>         stalk profil Honkai: Star Rail (UID)
   --mc <username>     stalk akun Minecraft (skin, uuid)
   --mcserver <addr>   cek status server Minecraft (contoh: hypixel.net)
-  --valo <nama#tag>   stalk rank Valorant (butuh env HENRIK_API_KEY) (contoh: nama@somoj.com)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -67,7 +65,6 @@ function parseArgs(argv) {
     hsr: null,
     mc: null,
     mcserver: null,
-    valo: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -85,7 +82,6 @@ function parseArgs(argv) {
     else if (a === "--hsr") opts.hsr = argv[++i];
     else if (a === "--mc") opts.mc = argv[++i];
     else if (a === "--mcserver") opts.mcserver = argv[++i];
-    else if (a === "--valo") opts.valo = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -111,7 +107,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.valo)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -167,23 +163,6 @@ async function main() {
     console.log(`Pemain  : ${r.players}`);
     console.log(`Versi   : ${r.version ?? "?"} (${r.software ?? "?"})`);
     if (r.motd) console.log(`MOTD    : ${r.motd.replace(/\n/g, " | ")}`);
-    await closeBrowser();
-    return;
-  }
-
-  // mode stalk valorant
-  if (opts.valo !== null) {
-    if (typeof opts.valo !== "string" || opts.valo === "") {
-      console.error('Error: --valo butuh Nama#TAG, contoh: --valo "TenZ#HAI"');
-      process.exit(1);
-    }
-    console.log(`Stalking ${opts.valo} ...`);
-    const r = await valorantstalk.stalk(opts.valo);
-    console.log(`Nama    : ${r.account.name}#${r.account.tag} (region ${r.account.region})`);
-    console.log(`Level   : ${r.account.level ?? "?"}`);
-    console.log(`Rank    : ${r.rank.current ?? "?"} (${r.rank.rr ?? 0} RR)`);
-    if (r.rank.peak) console.log(`Peak    : ${r.rank.peak}`);
-    if (r.account.cardUrl) console.log(`Card    : ${r.account.cardUrl}`);
     await closeBrowser();
     return;
   }

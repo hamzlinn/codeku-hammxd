@@ -61,8 +61,7 @@ export const SNIPPETS = [
     tags: ["Stalk", "Roblox", "Profil"],
   },
   {
-    slug: "genshin-stalk",
-    title: "Genshin & Star Rail Stalk — Profil Player",
+    slug: "genshin-stalk",    title: "Genshin & Star Rail Stalk — Profil Player",
     file: "genshinstalk.js",
     desc: "Stalk profil publik Genshin Impact / Star Rail via enka.network: nickname, level, signature, achievement, abyss, avatar.",
     tags: ["Stalk", "Genshin", "Star Rail"],
@@ -73,13 +72,6 @@ export const SNIPPETS = [
     file: "mcstalk.js",
     desc: "Stalk akun Minecraft (UUID, skin, cape) via Mojang API + cek status server (pemain, MOTD, versi) via mcsrvstat.",
     tags: ["Stalk", "Minecraft", "Server"],
-  },
-  {
-    slug: "valorant-stalk",
-    title: "Valorant Stalk — Rank & MMR",
-    file: "valorantstalk.js",
-    desc: "Stalk rank Valorant via API henrikdev: level, rank saat ini, RR, peak rank, card. Butuh API key gratis (env HENRIK_API_KEY).",
-    tags: ["Stalk", "Valorant", "MMR"],
   },
 ];
 
