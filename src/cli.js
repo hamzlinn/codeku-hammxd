@@ -13,6 +13,7 @@ import * as genmail from "./genmail.js";
 import * as robloxstalk from "./robloxstalk.js";
 import * as genshinstalk from "./genshinstalk.js";
 import * as mcstalk from "./mcstalk.js";
+import * as iqc from "./iqc.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
@@ -37,6 +38,8 @@ Opsi:
   --hsr <uid>         stalk profil Honkai: Star Rail (UID)
   --mc <username>     stalk akun Minecraft (skin, uuid)
   --mcserver <addr>   cek status server Minecraft (contoh: hypixel.net)
+  --iqc "teks|12:23"  generate fake chat iPhone (IQC) — simpan PNG
+  --out <file>        path output untuk --iqc (default: iqc-<timestamp>.png)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -65,6 +68,8 @@ function parseArgs(argv) {
     hsr: null,
     mc: null,
     mcserver: null,
+    iqc: null,
+    out: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -82,6 +87,8 @@ function parseArgs(argv) {
     else if (a === "--hsr") opts.hsr = argv[++i];
     else if (a === "--mc") opts.mc = argv[++i];
     else if (a === "--mcserver") opts.mcserver = argv[++i];
+    else if (a === "--iqc") opts.iqc = argv[++i];
+    else if (a === "--out") opts.out = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -107,7 +114,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -163,6 +170,22 @@ async function main() {
     console.log(`Pemain  : ${r.players}`);
     console.log(`Versi   : ${r.version ?? "?"} (${r.software ?? "?"})`);
     if (r.motd) console.log(`MOTD    : ${r.motd.replace(/\n/g, " | ")}`);
+    await closeBrowser();
+    return;
+  }
+
+  // mode IQC — generate fake chat iPhone
+  if (opts.iqc !== null && opts.iqc !== undefined) {
+    if (typeof opts.iqc !== "string" || opts.iqc === "") {
+      console.error('Error: --iqc butuh teks, contoh: --iqc "halo|12:23"');
+      process.exit(1);
+    }
+    console.log("Generate IQC ...");
+    const r = await iqc.generateToFile(opts.iqc, opts.out ?? undefined);
+    console.log(`Tersimpan : ${r.path}`);
+    console.log(`Teks      : ${r.body}`);
+    console.log(`Jam       : ${r.time}`);
+    console.log(`Ukuran    : ${(r.bytes / 1024).toFixed(0)} KB`);
     await closeBrowser();
     return;
   }

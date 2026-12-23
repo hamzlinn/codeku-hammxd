@@ -73,6 +73,13 @@ export const SNIPPETS = [
     desc: "Stalk akun Minecraft (UUID, skin, cape) via Mojang API + cek status server (pemain, MOTD, versi) via mcsrvstat.",
     tags: ["Stalk", "Minecraft", "Server"],
   },
+  {
+    slug: "iqc",
+    title: "IQC — iPhone Fake Chat Generator",
+    file: "iqc.js",
+    desc: "Generate gambar fake chat iPhone dari teks + jam. Format input ala bot: teks, atau teks|12:23. Output PNG 941x1671.",
+    tags: ["Canvas", "IQC", "Fake Chat"],
+  },
 ];
 
 export function findSnippet(slug) {
