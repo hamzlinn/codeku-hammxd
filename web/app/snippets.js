@@ -108,6 +108,13 @@ export const SNIPPETS = [
     desc: "Stalk channel Kick: followers, bio, sosmed, status live (judul, penonton, kategori), dan link stream m3u8 saat live.",
     tags: ["Stalk", "Kick", "Live"],
   },
+  {
+    slug: "igwatcher",
+    title: "IGWatcher — Anonymous IG Stalker",
+    file: "igwatcher.js",
+    desc: "Stalk IG publik lewat REST API igwatcher: profil, posts (carousel + video), stories, highlights. Signature sha256 ala frontend mereka, token page dari HTML.",
+    tags: ["Stalk", "Instagram", "Stories"],
+  },
 ];
 
 export function findSnippet(slug) {
