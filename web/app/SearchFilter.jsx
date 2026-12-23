@@ -15,7 +15,9 @@ export default function SearchFilter({ snippets }) {
 
   const tags = ["semua", ...new Set(snippets.flatMap((s) => s.tags))];
   const needle = q.toLowerCase().trim();
-  const filtered = snippets.filter((s) => {
+  // terbaru di atas: entry terakhir di daftar = paling baru
+  const ordered = [...snippets].reverse();
+  const filtered = ordered.filter((s) => {
     const matchTag = tag === "semua" || s.tags.includes(tag);
     const matchQ =
       !needle ||
