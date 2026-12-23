@@ -53,13 +53,6 @@ export const SNIPPETS = [
     desc: "Baca inbox temporary generator.email: cookie session manual, redirect manual, auto-retry rate limit.",
     tags: ["Scraper", "Inbox", "Email"],
   },
-  {
-    slug: "cli-multi-provider",
-    title: "CLI Multi-Provider — satu perintah semua platform",
-    file: "cli.js",
-    desc: "Command line interface lengkap: auto-routing, batch, JSON/CSV export, retry rate-limit, search & inbox mode.",
-    tags: ["CLI", "Tools"],
-  },
 ];
 
 export function findSnippet(slug) {
