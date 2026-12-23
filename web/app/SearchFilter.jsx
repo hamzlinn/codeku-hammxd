@@ -76,7 +76,7 @@ export default function SearchFilter({ snippets }) {
                 {s.desc}
               </p>
               <p className="mt-3 font-mono text-[10px] text-muted-fg">
-                src/{s.file} · baca selengkapnya →
+                src/{s.file} · baca selengkapnya 
               </p>
             </Link>
           </li>

@@ -116,7 +116,7 @@ export default function RequestPage() {
               rel="noreferrer"
               className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
             >
-              Buka Channel WhatsApp ↗
+              Buka Channel WhatsApp
             </a>
           </div>
           <p className="text-xs text-muted-fg">
@@ -130,7 +130,7 @@ export default function RequestPage() {
           href="/"
           className="mt-8 inline-block font-mono text-xs text-accent hover:underline"
         >
-          ← kembali ke arsip kode
+          kembali ke arsip kode
         </Link>
       </main>
 

@@ -28,6 +28,7 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
+  padding-bottom: 4.5rem; /* ruang untuk navigasi bawah */
 }
 
 /* ---- Liquid glass ---- */

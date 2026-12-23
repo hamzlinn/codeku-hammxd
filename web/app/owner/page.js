@@ -37,7 +37,7 @@ export default function OwnerPage() {
               rel="noreferrer"
               className="rounded-lg border border-border px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
             >
-              GitHub ↗
+              GitHub
             </a>
             <a
               href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
@@ -45,7 +45,7 @@ export default function OwnerPage() {
               rel="noreferrer"
               className="rounded-lg border border-border px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
             >
-              WhatsApp Channel ↗
+              WhatsApp Channel
             </a>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function OwnerPage() {
  */`}</code>
           </div>
           <Link href="/" className="mt-3 inline-block font-mono text-xs text-accent hover:underline">
-            ← kembali ke koleksi
+            kembali ke koleksi
           </Link>
         </div>
       </main>

@@ -64,7 +64,7 @@ export default function HomePage() {
                 href="/request"
                 className="rounded-lg bg-foreground px-4 py-2 font-semibold text-background transition-opacity hover:opacity-85"
               >
-                Request Kode →
+                Request Kode 
               </Link>
               <a
                 href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
@@ -72,7 +72,7 @@ export default function HomePage() {
                 rel="noreferrer"
                 className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
               >
-                Channel WhatsApp ↗
+                Channel WhatsApp
               </a>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function HomePage() {
                   ) : (
                     <a href={e.href} target="_blank" rel="noreferrer" className={cls}>
                       <span className="text-sm font-semibold">
-                        {e.title} ↗
+                        {e.title}
                       </span>
                       <p className="mt-1 text-xs text-muted-fg">{e.desc}</p>
                     </a>

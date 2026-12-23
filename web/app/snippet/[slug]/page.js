@@ -71,7 +71,7 @@ export default async function SnippetPage({ params }) {
             rel="noreferrer"
             className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
           >
-            View Raw ↗
+            View Raw
           </a>
           <ShareButton />
           <a
@@ -80,7 +80,7 @@ export default async function SnippetPage({ params }) {
             rel="noreferrer"
             className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
           >
-            Semua file ↗
+            Semua file
           </a>
         </div>
 
