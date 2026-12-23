@@ -31,17 +31,22 @@ body {
   padding-bottom: 4.5rem; /* ruang untuk navigasi bawah */
 }
 
-/* ---- Liquid glass ---- */
+/* ---- Liquid glass (versi performa) ----
+ * Kartu: warna translucent + border, TANPA backdrop-filter (blur massal
+ * adalah penyebab lag terbesar di mobile). Blur asli hanya di pil nav,
+ * satu elemen kecil — murah dan tetap jadi identitas. */
 
 /* panel kaca dasar */
 .glass {
-  background: rgba(255, 255, 255, 0.055);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* pil nav — highlight atas ala liquid glass */
+/* pil nav — satu-satunya elemen dengan backdrop blur (murah: satu elemen) */
 .glass-nav {
   background: linear-gradient(
     180deg,
@@ -59,31 +64,40 @@ body {
 /* varian lebih pekat untuk elemen interaktif */
 .glass-strong {
   background: rgba(255, 255, 255, 0.09);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* fallback browser tanpa backdrop-filter */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
-  .glass-nav,
-  .glass-strong {
-    background: rgba(35, 42, 48, 0.96);
-  }
-}
-
-/* ambient blobs — biru & ungu dalam, sumber cahaya kaca */
+/* ambient blobs — radial-gradient, TANPA filter blur (hemat GPU) */
 .blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(100px);
-  opacity: 0.5;
   pointer-events: none;
+  opacity: 0.55;
 }
-.blob-blue { background: #16214d; }
-.blob-purple { background: #2c1d47; }
-.blob-teal { background: #0f2b3d; }
+.blob-blue {
+  background: radial-gradient(
+    circle,
+    rgba(22, 33, 77, 0.9) 0%,
+    rgba(22, 33, 77, 0.4) 40%,
+    transparent 70%
+  );
+}
+.blob-purple {
+  background: radial-gradient(
+    circle,
+    rgba(44, 29, 71, 0.9) 0%,
+    rgba(44, 29, 71, 0.4) 40%,
+    transparent 70%
+  );
+}
+.blob-teal {
+  background: radial-gradient(
+    circle,
+    rgba(15, 43, 61, 0.9) 0%,
+    rgba(15, 43, 61, 0.4) 40%,
+    transparent 70%
+  );
+}
 
 /* glow lembut untuk elemen penting */
 .glow {
