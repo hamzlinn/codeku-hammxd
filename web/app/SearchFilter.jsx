@@ -82,9 +82,6 @@ export default function SearchFilter({ snippets }) {
                 <h2 className="mt-2.5 text-sm font-semibold leading-snug">
                   {s.title}
                 </h2>
-                <p className="mt-2 font-mono text-[10px] text-muted-fg">
-                  src/{s.file}
-                </p>
               </div>
             </Link>
           </li>
