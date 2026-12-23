@@ -113,7 +113,7 @@ export default function SearchFilter({ snippets }) {
               </button>
               <Link
                 href={`/snippet/${s.slug}`}
-                className="glass block h-full overflow-hidden rounded-xl transition-colors hover:border-accent/60"
+                className="glass block h-full overflow-hidden rounded-xl transition-colors hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0a0a0a]"
               >
                 <CodeThumb preview={s.preview} file={s.file} />
                 <div className="p-4 pb-10">
@@ -121,7 +121,7 @@ export default function SearchFilter({ snippets }) {
                     {s.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full bg-accent/10 px-2 py-0.5 font-mono text-[10px] text-accent"
+                        className="rounded-full border-2 border-black bg-[#ffd02f] px-2 py-0.5 font-mono text-[10px] font-semibold text-black"
                       >
                         {t}
                       </span>
@@ -136,7 +136,7 @@ export default function SearchFilter({ snippets }) {
           );
         })}
         {filtered.length === 0 && (
-          <li className="col-span-full rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-fg">
+          <li className="col-span-full rounded-xl border border-2 border-black bg-card p-8 text-center text-sm text-muted-fg">
             Tidak ada snippet yang cocok dengan pencarian kamu.
           </li>
         )}

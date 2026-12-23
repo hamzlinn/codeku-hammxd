@@ -21,7 +21,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 py-8">
+    <footer className="border-t border-2 border-black py-8">
       <BottomNav />
       <div className="mx-auto max-w-5xl px-4 text-xs text-muted-fg">
         <p>

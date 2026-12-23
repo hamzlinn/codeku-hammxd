@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — Scraper Hub (liquid glass dark)
- * Referensi: apiii-xrina nav liquid glass
- * Latar #0f141a · pil nav kaca · blobs biru/ungu dalam · Plus Jakarta Sans
+ * Design tokens — Scraper Hub (neobrutalism)
+ * Latar krem · border hitam 2px · hard shadow offset · warna datar kuning/pink/biru
+ * Font: Plus Jakarta Sans · radius konsisten 12px + pil nav (aturan terdokumentasi)
  */
 @theme {
-  --color-background: #0f141a;
-  --color-card: rgba(255, 255, 255, 0.055);
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-foreground: #f4f7fa;
-  --color-muted-fg: #9aa7b4;
-  --color-accent: #7cb7ff;
-  --color-on-accent: #0f141a;
-  --color-destructive: #f87171;
+  --color-background: #fffbEB;
+  --color-card: #ffffff;
+  --color-border: #0a0a0a;
+  --color-foreground: #0a0a0a;
+  --color-muted-fg: #6b7280;
+  --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
+  --color-destructive: #dc2626;
 
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --font-sans: var(--font-jakarta, "Plus Jakarta Sans"), system-ui, sans-serif;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -31,94 +31,63 @@ body {
   padding-bottom: 4.5rem; /* ruang untuk navigasi bawah */
 }
 
-/* ---- Liquid glass (versi performa) ----
- * Kartu: warna translucent + border, TANPA backdrop-filter (blur massal
- * adalah penyebab lag terbesar di mobile). Blur asli hanya di pil nav,
- * satu elemen kecil — murah dan tetap jadi identitas. */
+/* ---- Neobrutalism ---- */
 
-/* panel kaca dasar */
+/* panel dasar: putih, border hitam tebal, hard shadow tanpa blur */
 .glass {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  border: 2px solid #0a0a0a;
+  box-shadow: 4px 4px 0 #0a0a0a;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-/* pil nav — satu-satunya elemen dengan backdrop blur (murah: satu elemen) */
+/* pil nav bawah: kuning datar, border hitam */
 .glass-nav {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.07) 100%
-  );
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 8px 32px rgba(0, 0, 0, 0.45);
+  background: #ffd02f;
+  border: 2px solid #0a0a0a;
+  box-shadow: 4px 4px 0 #0a0a0a;
 }
 
-/* varian lebih pekat untuk elemen interaktif */
 .glass-strong {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #ffd02f;
+  border: 2px solid #0a0a0a;
+  box-shadow: 4px 4px 0 #0a0a0a;
 }
 
-/* ambient blobs — radial-gradient, TANPA filter blur (hemat GPU) */
+/* dekorasi blobs: lingkaran warna datar + border hitam (tanpa blur/gradient) */
 .blob {
   position: absolute;
   border-radius: 9999px;
+  border: 2px solid #0a0a0a;
   pointer-events: none;
-  opacity: 0.55;
 }
-.blob-blue {
-  background: radial-gradient(
-    circle,
-    rgba(22, 33, 77, 0.9) 0%,
-    rgba(22, 33, 77, 0.4) 40%,
-    transparent 70%
-  );
-}
-.blob-purple {
-  background: radial-gradient(
-    circle,
-    rgba(44, 29, 71, 0.9) 0%,
-    rgba(44, 29, 71, 0.4) 40%,
-    transparent 70%
-  );
-}
-.blob-teal {
-  background: radial-gradient(
-    circle,
-    rgba(15, 43, 61, 0.9) 0%,
-    rgba(15, 43, 61, 0.4) 40%,
-    transparent 70%
-  );
-}
+.blob-blue { background: #90c2ff; }
+.blob-purple { background: #ff90e8; }
+.blob-teal { background: #ffd02f; }
 
-/* glow lembut untuk elemen penting */
-.glow {
-  text-shadow: 0 0 12px rgba(124, 183, 255, 0.4);
-}
-
-/* blok kode — sedikit lebih terang dari latar agar tetap kontras */
+/* blok kode: tetap gelap, dibingkai tebal ala jendela */
 .code-dark {
-  background: #0a0e13;
-  color: #dbe5ee;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d1117;
+  color: #e6edf3;
+  border: 2px solid #0a0a0a;
+  box-shadow: 4px 4px 0 #0a0a0a;
 }
 
-/* fokus selalu terlihat */
+/* glow dimatikan — neobrutalism tidak pakai text-shadow */
+.glow {
+  text-shadow: none;
+}
+
+/* fokus tegas */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid #0a0a0a;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(124, 183, 255, 0.3);
+  background: #ffd02f;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -34,15 +34,15 @@ export default function CodeBlock({ code, label = "kode", filename = null }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border">
-      <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2">
+    <div className="overflow-hidden rounded-xl border border-2 border-black">
+      <div className="flex items-center justify-between border-b border-2 border-black bg-card px-4 py-2">
         <span className="font-mono text-xs text-muted-fg">{label}</span>
         <div className="flex gap-2">
           {filename && (
             <button
               type="button"
               onClick={download}
-              className="rounded-md border border-border px-2.5 py-1 font-mono text-xs text-muted-fg transition-colors hover:border-accent hover:text-accent"
+              className="rounded-md border border-2 border-black px-2.5 py-1 font-mono text-xs text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
             >
               Download .js
             </button>
@@ -50,7 +50,7 @@ export default function CodeBlock({ code, label = "kode", filename = null }) {
           <button
             type="button"
             onClick={copy}
-            className="rounded-md border border-border px-2.5 py-1 font-mono text-xs text-muted-fg transition-colors hover:border-accent hover:text-accent"
+            className="rounded-md border border-2 border-black px-2.5 py-1 font-mono text-xs text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
           >
             {copied ? "tersalin ✓" : "Salin Kode"}
           </button>

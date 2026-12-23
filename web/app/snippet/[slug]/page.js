@@ -62,7 +62,7 @@ export default async function SnippetPage({ params }) {
             href={`/raw/${snippet.slug}`}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+            className="rounded-lg border border-2 border-black glass px-4 py-2 text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
           >
             View Raw
           </a>
@@ -71,7 +71,7 @@ export default async function SnippetPage({ params }) {
             href="https://github.com/hamzlinn/codeku-hammxd/blob/main/src"
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+            className="rounded-lg border border-2 border-black glass px-4 py-2 text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
           >
             Semua file
           </a>
@@ -94,7 +94,7 @@ export default async function SnippetPage({ params }) {
               <li key={s.slug}>
                 <Link
                   href={`/snippet/${s.slug}`}
-                  className="block rounded-xl border border-border glass p-4 transition-colors hover:border-accent/60"
+                  className="block rounded-xl border border-2 border-black glass p-4 transition-colors hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0a0a0a]"
                 >
                   <span className="text-xs font-semibold">{s.title}</span>
                 </Link>

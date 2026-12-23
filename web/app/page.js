@@ -74,7 +74,7 @@ export default async function HomePage() {
 
       <main className="flex-1">
         {/* Intro */}
-        <section className="border-b border-border glass">
+        <section className="border-b border-2 border-black glass">
           <div className="mx-auto max-w-5xl px-4 py-10">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               HAMMXD CODE
@@ -95,7 +95,7 @@ export default async function HomePage() {
                 href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+                className="rounded-lg border border-2 border-black glass px-4 py-2 text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
               >
                 Channel WhatsApp
               </a>
@@ -111,7 +111,7 @@ export default async function HomePage() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {EKOSISTEM.map((e) => {
               const cls =
-                "block h-full rounded-xl border border-border glass p-4 transition-colors hover:border-accent/60";
+                "block h-full rounded-xl border border-2 border-black glass p-4 transition-colors hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0a0a0a]";
               return (
                 <li key={e.title}>
                   {e.internal ? (

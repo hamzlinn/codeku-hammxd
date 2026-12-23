@@ -85,7 +85,7 @@ export default function CodeThumb({ preview = [], file = "snippet.js" }) {
   }, [preview, file]);
 
   return (
-    <div className="overflow-hidden rounded-t-xl border-b border-white/10">
+    <div className="overflow-hidden rounded-t-xl border-b border-2 border-black">
       <canvas ref={ref} aria-label={`preview kode ${file}`} role="img" />
     </div>
   );

@@ -20,7 +20,7 @@ export default function ShareButton() {
     <button
       type="button"
       onClick={share}
-      className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+      className="rounded-lg border border-2 border-black bg-card px-4 py-2 text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
     >
       {copied ? "tautan tersalin ✓" : "Share"}
     </button>

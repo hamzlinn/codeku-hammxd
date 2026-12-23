@@ -13,7 +13,7 @@ export default function OwnerPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12">
         <h1 className="text-2xl font-semibold tracking-tight">Owner</h1>
 
-        <div className="mt-6 rounded-xl border border-border glass p-6">
+        <div className="mt-6 rounded-xl border border-2 border-black glass p-6">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 font-mono text-lg font-bold text-accent">
               HX
@@ -35,7 +35,7 @@ export default function OwnerPage() {
               href="https://github.com/hamzlinn"
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-border px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+              className="rounded-lg border border-2 border-black px-4 py-2 text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
             >
               GitHub
             </a>
@@ -43,7 +43,7 @@ export default function OwnerPage() {
               href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-border px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+              className="rounded-lg border border-2 border-black px-4 py-2 text-muted-fg transition-colors hover:shadow-[3px_3px_0_#0a0a0a] hover:-translate-y-0.5"
             >
               WhatsApp Channel
             </a>
