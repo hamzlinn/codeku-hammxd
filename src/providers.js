@@ -12,8 +12,9 @@ import * as snapinsta from "./snapinsta.js";
 import * as savetubeco from "./savetubeco.js";
 import * as spotify from "./spotify.js";
 import * as instadlp from "./instadlp.js";
+import * as xtweet from "./xtweet.js";
 
-export const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify, instadlp };
+export const PROVIDERS = { savetube, tiktokio, snapinsta, savetubeco, spotify, instadlp, xtweet };
 
 /**
  * Pilih provider untuk satu URL.
@@ -36,6 +37,7 @@ export function pickProvider(url, requested = "auto") {
   }
   // auto: tiap platform ke provider spesialis nya
   // instagram -> instadlp (plain fetch, metadata lengkap), fallback snapinsta
+  if (xtweet.canHandle(url)) return xtweet;
   if (tiktokio.canHandle(url)) return tiktokio;
   if (instadlp.canHandle(url)) return instadlp;
   if (savetubeco.canHandle(url)) return savetubeco;

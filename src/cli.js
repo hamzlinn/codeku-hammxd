@@ -14,6 +14,7 @@ import * as robloxstalk from "./robloxstalk.js";
 import * as genshinstalk from "./genshinstalk.js";
 import * as mcstalk from "./mcstalk.js";
 import * as iqc from "./iqc.js";
+import * as xtweet from "./xtweet.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";

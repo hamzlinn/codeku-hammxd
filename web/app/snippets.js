@@ -80,6 +80,13 @@ export const SNIPPETS = [
     desc: "Generate fake chat iMessage (dark mode): single atau multi-bubble (me:/them:), output SVG self-contained — tanpa API eksternal, tanpa dependency.",
     tags: ["Canvas", "IQC", "Fake Chat", "SVG"],
   },
+  {
+    slug: "x-downloader",
+    title: "X (Twitter) Downloader — Video & Foto",
+    file: "xtweet.js",
+    desc: "Ambil video multi-kualitas (270p-720p, m3u8) dan foto dari status X/Twitter via API publik FixTweet, plus statistik tweet.",
+    tags: ["Scraper", "Downloader", "X"],
+  },
 ];
 
 export function findSnippet(slug) {
