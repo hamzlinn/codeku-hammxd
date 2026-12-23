@@ -53,6 +53,13 @@ export const SNIPPETS = [
     desc: "Baca inbox temporary generator.email: cookie session manual, redirect manual, auto-retry rate limit.",
     tags: ["Scraper", "Inbox", "Email"],
   },
+  {
+    slug: "roblox-stalk",
+    title: "Roblox Stalk — Profil Publik Player",
+    file: "robloxstalk.js",
+    desc: "Stalk profil publik Roblox: identitas, bio, tanggal gabung, status ban, temen/followers, grup, dan avatar.",
+    tags: ["Stalk", "Roblox", "Profil"],
+  },
 ];
 
 export function findSnippet(slug) {

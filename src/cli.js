@@ -10,6 +10,7 @@
 
 import { PROVIDERS, pickProvider } from "./providers.js";
 import * as genmail from "./genmail.js";
+import * as robloxstalk from "./robloxstalk.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
 import { readFile, mkdir } from "node:fs/promises";
@@ -28,7 +29,8 @@ Opsi:
   --provider <nama>   paksa provider: "savetube", "tiktokio", "snapinsta", "instadlp", "savetubeco", "spotify" (default: auto)
   --lang <kode>       bahasa request savetube (default: en)
   --search "<query>"  cari di Spotify (metadata: track/album/artist/playlist)
-  --mail <alamat>     baca inbox temporary generator.email (contoh: nama@somoj.com)
+  --mail <alamat>     baca inbox temporary generator.email
+  --roblox <username> stalk profil publik Roblox (contoh: nama@somoj.com)
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -52,6 +54,7 @@ function parseArgs(argv) {
     provider: "auto",
     search: null,
     mail: null,
+    roblox: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -64,6 +67,7 @@ function parseArgs(argv) {
     else if (a === "--provider") opts.provider = (argv[++i] ?? "").toLowerCase();
     else if (a === "--search") opts.search = argv[++i];
     else if (a === "--mail") opts.mail = argv[++i];
+    else if (a === "--roblox") opts.roblox = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -89,9 +93,31 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
+  }
+
+  // mode stalk roblox
+  if (opts.roblox !== null && opts.roblox !== undefined) {
+    if (typeof opts.roblox !== "string" || opts.roblox === "") {
+      console.error('Error: --roblox butuh username, contoh: --roblox "builderman"');
+      process.exit(1);
+    }
+    console.log(`Stalking ${opts.roblox} ...`);
+    const r = await robloxstalk.stalk(opts.roblox);
+    console.log(`Username    : ${r.user.username} (${r.user.displayName})`);
+    console.log(`Terverifies : ${r.user.verified ? "ya" : "tidak"}`);
+    console.log(`Gabung      : ${(r.user.created || "?").slice(0, 10)}`);
+    console.log(`Temen       : ${r.stats.friends ?? "?"} | Followers: ${r.stats.followers ?? "?"} | Grup: ${r.stats.groups}`);
+    if (r.user.description) console.log(`Bio         : ${r.user.description.slice(0, 120)}`);
+    if (r.groups.length) {
+      console.log("Grup        :");
+      for (const g of r.groups.slice(0, 5)) console.log(`  - ${g.name} (${g.role})`);
+    }
+    if (r.thumbnails.headshot) console.log(`Avatar      : ${r.thumbnails.headshot}`);
+    await closeBrowser();
+    return;
   }
 
   // mode pembaca inbox generator.email
