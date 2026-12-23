@@ -81,6 +81,13 @@ export const SNIPPETS = [
     tags: ["Canvas", "IQC", "Fake Chat", "SVG"],
   },
   {
+    slug: "amfinder",
+    title: "AM Preset Finder — Cari Preset di TikTok",
+    file: "amfinder.js",
+    desc: "Cari link preset Alight Motion dari video TikTok: judul, bio, komentar, balasan, sampai rantai shortlink vt. Via API tikwm.",
+    tags: ["Scraper", "Alight Motion", "Preset"],
+  },
+  {
     slug: "x-downloader",
     title: "X (Twitter) Downloader — Video & Foto",
     file: "xtweet.js",

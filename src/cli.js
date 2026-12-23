@@ -14,6 +14,7 @@ import * as robloxstalk from "./robloxstalk.js";
 import * as genshinstalk from "./genshinstalk.js";
 import * as mcstalk from "./mcstalk.js";
 import * as iqc from "./iqc.js";
+import * as amfinder from "./amfinder.js";
 import * as xtweet from "./xtweet.js";
 import { closeBrowser } from "./browser.js";
 import { scrapeMany, saveJson, saveCsv, withRateLimitRetry } from "./util.js";
@@ -41,6 +42,7 @@ Opsi:
   --mcserver <addr>   cek status server Minecraft (contoh: hypixel.net)
   --iqc "teks|12:23"  generate fake chat iPhone (IQC) — simpan PNG
   --out <file>        path output untuk --iqc (default: iqc-<timestamp>.png)
+  --amfinder <url>    cari link preset Alight Motion dari video TikTok
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -71,6 +73,7 @@ function parseArgs(argv) {
     mcserver: null,
     iqc: null,
     out: null,
+    amfinder: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -90,6 +93,7 @@ function parseArgs(argv) {
     else if (a === "--mcserver") opts.mcserver = argv[++i];
     else if (a === "--iqc") opts.iqc = argv[++i];
     else if (a === "--out") opts.out = argv[++i];
+    else if (a === "--amfinder") opts.amfinder = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -115,7 +119,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -187,6 +191,22 @@ async function main() {
     console.log(`Teks      : ${r.body}`);
     console.log(`Jam       : ${r.time}`);
     console.log(`Ukuran    : ${(r.bytes / 1024).toFixed(0)} KB`);
+    await closeBrowser();
+    return;
+  }
+
+  // mode AM Preset Finder
+  if (opts.amfinder !== null && opts.amfinder !== undefined) {
+    if (typeof opts.amfinder !== "string" || opts.amfinder === "") {
+      console.error('Error: --amfinder butuh URL TikTok, contoh: --amfinder "https://www.tiktok.com/@user/video/123"');
+      process.exit(1);
+    }
+    console.log("Mencari preset Alight Motion ...");
+    const r = await amfinder.scrape(opts.amfinder);
+    console.log(`Video     : ${r.video.title?.slice(0, 80) ?? r.video.id}`);
+    console.log(`Author    : ${r.video.author ?? "?"}`);
+    console.log(`Preset    : ${r.found} buah`);
+    for (const p of r.presets) console.log(`  - ${p.url}`);
     await closeBrowser();
     return;
   }
