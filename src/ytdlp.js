@@ -71,5 +71,5 @@ export async function latest(opts = {}) {
   };
 }
 
-/** Ambil beberapa rilis sekaligus (alias konsisten) */
-export const scrapeMany = (counts) => scrapeMany(latest, counts);
+/** Ambil beberapa rilis sekaligus */
+export const latestMany = (counts) => scrapeMany(latest, counts);
