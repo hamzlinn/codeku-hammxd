@@ -14,7 +14,6 @@ import CodeThumb from "./CodeThumb.jsx";
  */
 export default function SearchFilter({ snippets }) {
   const [q, setQ] = useState("");
-  const [tag, setTag] = useState("semua");
   const [highlight, setHighlight] = useState(null);
   const [shared, setShared] = useState(null);
 
@@ -41,19 +40,17 @@ export default function SearchFilter({ snippets }) {
     }
   };
 
-  const tags = ["semua", ...new Set(snippets.flatMap((s) => s.tags))];
   const needle = q.toLowerCase().trim();
   // terbaru di atas: entry terakhir di daftar = paling baru
   const ordered = [...snippets].reverse();
   const filtered = ordered.filter((s) => {
-    const matchTag = tag === "semua" || s.tags.includes(tag);
     const matchQ =
       !needle ||
       s.title.toLowerCase().includes(needle) ||
       s.desc.toLowerCase().includes(needle) ||
       s.file.toLowerCase().includes(needle) ||
       s.tags.some((t) => t.toLowerCase().includes(needle));
-    return matchTag && matchQ;
+    return matchQ;
   });
 
   return (
@@ -66,25 +63,6 @@ export default function SearchFilter({ snippets }) {
         aria-label="Cari snippet"
         className="glass w-full rounded-full px-5 py-2.5 text-sm placeholder:text-muted-fg/60"
       />
-
-      {/* chip kategori — otomatis dari tag semua snippet */}
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
-        {tags.map((t) => (
-          <button
-            key={t}
-            type="button"
-            onClick={() => setTag(t)}
-            aria-pressed={tag === t}
-            className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
-              tag === t
-                ? "bg-foreground font-semibold text-background"
-                : "glass text-muted-fg hover:text-foreground"
-            }`}
-          >
-            {t === "semua" ? "Semua" : t}
-          </button>
-        ))}
-      </div>
 
       <p className="mt-4 font-mono text-xs text-muted-fg" aria-live="polite">
         {filtered.length} snippet
