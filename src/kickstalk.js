@@ -38,7 +38,7 @@ function resolveSlug(input) {
  * kategori, jumlah penonton, dan link stream (m3u8) saat live.
  * @param {string} input slug atau URL channel
  */
-export async function stalk(input) {
+export async function scrape(input) {
   const slug = resolveSlug(input);
 
   const res = await fetch(`${API}/${slug}`, {
@@ -101,5 +101,8 @@ export async function stalk(input) {
   };
 }
 
+/** Alias lama: stalk() = scrape() */
+export const stalk = scrape;
+
 /** Stalk banyak channel sekaligus. Error per item dikumpulkan. */
-export const stalkMany = (slugs) => scrapeMany(stalk, slugs);
+export const stalkMany = (slugs) => scrapeMany(scrape, slugs);
