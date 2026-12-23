@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import CodeThumb from "./CodeThumb.jsx";
 
 /**
  * Pencarian & filter koleksi snippet — client-side, instan.
@@ -64,27 +65,27 @@ export default function SearchFilter({ snippets }) {
           <li key={s.slug}>
             <Link
               href={`/snippet/${s.slug}`}
-              className="block h-full rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60"
+              className="glass block h-full overflow-hidden rounded-xl transition-colors hover:border-accent/60"
             >
-              <div className="flex flex-wrap gap-1.5">
-                {s.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full bg-accent/10 px-2 py-0.5 font-mono text-[10px] text-accent"
-                  >
-                    {t}
-                  </span>
-                ))}
+              <CodeThumb preview={s.preview} file={s.file} />
+              <div className="p-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {s.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-accent/10 px-2 py-0.5 font-mono text-[10px] text-accent"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <h2 className="mt-2.5 text-sm font-semibold leading-snug">
+                  {s.title}
+                </h2>
+                <p className="mt-2 font-mono text-[10px] text-muted-fg">
+                  src/{s.file}
+                </p>
               </div>
-              <h2 className="mt-3 text-sm font-semibold leading-snug">
-                {s.title}
-              </h2>
-              <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-fg">
-                {s.desc}
-              </p>
-              <p className="mt-3 font-mono text-[10px] text-muted-fg">
-                src/{s.file}
-              </p>
             </Link>
           </li>
         ))}

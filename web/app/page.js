@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { Header, Footer } from "./chrome.jsx";
 import SearchFilter from "./SearchFilter.jsx";
 import { SNIPPETS } from "./snippets.js";
@@ -6,6 +8,25 @@ import { SNIPPETS } from "./snippets.js";
 export const metadata = {
   title: "HammXD Code — Kumpulan snippet scraper",
 };
+
+/** Baca 12 baris pertama tiap file untuk thumbnail kartu */
+async function withPreviews(snippets) {
+  return Promise.all(
+    snippets.map(async (s) => {
+      let preview = [];
+      try {
+        const code = await readFile(
+          path.join(process.cwd(), "..", "src", s.file),
+          "utf8"
+        );
+        preview = code.split("\n").slice(0, 14);
+      } catch {
+        /* file tidak terbaca: thumbnail kosong */
+      }
+      return { ...s, preview };
+    })
+  );
+}
 
 const EKOSISTEM = [
   {
@@ -34,7 +55,9 @@ const EKOSISTEM = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const snippets = await withPreviews(SNIPPETS);
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
       {/* ambient blobs liquid glass */}
@@ -114,7 +137,7 @@ export default function HomePage() {
             Arsip kode
           </h2>
           <div className="mt-4">
-            <SearchFilter snippets={SNIPPETS} />
+            <SearchFilter snippets={snippets} />
           </div>
         </section>
       </main>
