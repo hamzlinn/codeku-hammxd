@@ -36,12 +36,20 @@ const EKOSISTEM = [
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
+    <div className="relative flex min-h-screen flex-col overflow-hidden">
+      {/* ambient blobs liquid glass */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="blob blob-blue h-[28rem] w-[28rem] -top-40 -left-24" />
+        <div className="blob blob-purple h-96 w-96 top-1/3 -right-28" />
+        <div className="blob blob-teal h-80 w-80 bottom-0 left-1/4" />
+      </div>
+
+      <div className="relative flex flex-1 flex-col">
+        <Header />
 
       <main className="flex-1">
         {/* Intro */}
-        <section className="border-b border-border bg-card">
+        <section className="border-b border-border glass">
           <div className="mx-auto max-w-5xl px-4 py-10">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               HAMMXD CODE
@@ -62,7 +70,7 @@ export default function HomePage() {
                 href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+                className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
               >
                 Channel WhatsApp ↗
               </a>
@@ -78,7 +86,7 @@ export default function HomePage() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {EKOSISTEM.map((e) => {
               const cls =
-                "block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent/60";
+                "block h-full rounded-xl border border-border glass p-4 transition-colors hover:border-accent/60";
               return (
                 <li key={e.title}>
                   {e.internal ? (
@@ -111,7 +119,8 @@ export default function HomePage() {
         </section>
       </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }

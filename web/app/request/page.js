@@ -60,7 +60,7 @@ export default function RequestPage() {
               id="rq-nama"
               value={nama}
               onChange={(e) => setNama(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm"
+              className="mt-1 w-full rounded-xl border border-border glass px-4 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -71,7 +71,7 @@ export default function RequestPage() {
               id="rq-jenis"
               value={jenis}
               onChange={(e) => setJenis(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm"
+              className="mt-1 w-full rounded-xl border border-border glass px-4 py-2.5 text-sm"
             >
               <option value="script baru">script baru</option>
               <option value="fitur baru">fitur baru untuk script yang ada</option>
@@ -92,7 +92,7 @@ export default function RequestPage() {
               value={deskripsi}
               onChange={(e) => setDeskripsi(e.target.value)}
               placeholder="Contoh: tambahin provider buat download video dari ..."
-              className="mt-1 w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm"
+              className="mt-1 w-full rounded-xl border border-border glass px-4 py-2.5 text-sm"
             />
           </div>
 
@@ -114,7 +114,7 @@ export default function RequestPage() {
               href="https://whatsapp.com/channel/0029Vb8RLk6Bqbr1Wopspu3N"
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-border bg-card px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
+              className="rounded-lg border border-border glass px-4 py-2 text-muted-fg transition-colors hover:border-accent hover:text-accent"
             >
               Buka Channel WhatsApp ↗
             </a>

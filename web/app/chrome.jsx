@@ -8,20 +8,23 @@ const NAV = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+    <div className="sticky top-3 z-20 flex justify-center px-4">
+      <nav
+        className="glass-nav flex w-full max-w-2xl items-center justify-between gap-1 rounded-full px-3 py-2"
+        aria-label="Navigasi utama"
+      >
         <Link
           href="/"
-          className="font-mono text-sm font-bold tracking-tight"
+          className="rounded-full px-3 py-1.5 font-mono text-xs font-bold tracking-tight text-foreground"
         >
           HAMMXD CODE
         </Link>
-        <nav className="flex gap-1 text-sm">
+        <div className="flex items-center gap-0.5 text-xs">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-1.5 text-muted-fg transition-colors hover:bg-background hover:text-foreground"
+              className="rounded-full px-3 py-1.5 text-muted-fg transition-colors hover:bg-white/10 hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -30,19 +33,19 @@ export function Header() {
             href="https://github.com/hamzlinn/codeku-hammxd"
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg px-3 py-1.5 text-muted-fg transition-colors hover:bg-background hover:text-foreground"
+            className="rounded-full px-3 py-1.5 text-muted-fg transition-colors hover:bg-white/10 hover:text-foreground"
           >
             GitHub ↗
           </a>
-        </nav>
-      </div>
-    </header>
+        </div>
+      </nav>
+    </div>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="border-t border-border py-8">
+    <footer className="border-t border-white/10 py-8">
       <div className="mx-auto max-w-5xl px-4 text-xs text-muted-fg">
         <p>
           HAMMXD CODE · Node.js ≥18 · core tanpa dependency · MIT ·{" "}

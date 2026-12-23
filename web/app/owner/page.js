@@ -13,7 +13,7 @@ export default function OwnerPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12">
         <h1 className="text-2xl font-semibold tracking-tight">Owner</h1>
 
-        <div className="mt-6 rounded-xl border border-border bg-card p-6">
+        <div className="mt-6 rounded-xl border border-border glass p-6">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 font-mono text-lg font-bold text-accent">
               HX

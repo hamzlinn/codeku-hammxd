@@ -32,13 +32,13 @@ export default function SearchFilter({ snippets }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Cari snippet: tiktok, instagram, aes, inbox..."
           aria-label="Cari snippet"
-          className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm placeholder:text-muted-fg/60"
+          className="w-full rounded-xl border border-border glass px-4 py-2.5 text-sm placeholder:text-muted-fg/60"
         />
         <select
           value={tag}
           onChange={(e) => setTag(e.target.value)}
           aria-label="Filter tag"
-          className="rounded-xl border border-border bg-card px-3 py-2.5 font-mono text-xs"
+          className="rounded-xl border border-border glass px-3 py-2.5 font-mono text-xs"
         >
           {tags.map((t) => (
             <option key={t} value={t}>
@@ -57,7 +57,7 @@ export default function SearchFilter({ snippets }) {
           <li key={s.slug}>
             <Link
               href={`/snippet/${s.slug}`}
-              className="block h-full rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60"
+              className="block h-full rounded-xl border border-border glass p-5 transition-colors hover:border-accent/60"
             >
               <div className="flex flex-wrap gap-1.5">
                 {s.tags.map((t) => (
@@ -82,7 +82,7 @@ export default function SearchFilter({ snippets }) {
           </li>
         ))}
         {filtered.length === 0 && (
-          <li className="col-span-full rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-fg">
+          <li className="col-span-full rounded-xl border border-border glass p-8 text-center text-sm text-muted-fg">
             Tidak ada snippet yang cocok dengan pencarian kamu.
           </li>
         )}
