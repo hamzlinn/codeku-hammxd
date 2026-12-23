@@ -21,7 +21,7 @@ export default async function SnippetPage({ params }) {
   if (!snippet) notFound();
 
   // baca kode asli dari folder src/ saat build — yang tampil kode beneran
-  let code = `// gagal memuat src/${snippet.file} — lihat versi raw di GitHub`;
+  let code = `// gagal memuat ${snippet.file} — lihat versi raw di GitHub`;
   try {
     code = await readFile(
       path.join(process.cwd(), "..", "src", snippet.file),
@@ -88,7 +88,7 @@ export default async function SnippetPage({ params }) {
         <div className="mt-6">
           <CodeBlock
             code={code}
-            label={`src/${snippet.file}`}
+            label={snippet.file}
             filename={snippet.file}
           />
         </div>
