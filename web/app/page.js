@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { Header, Footer } from "./chrome.jsx";
 import SearchFilter from "./SearchFilter.jsx";
 import { SNIPPETS } from "./snippets.js";
@@ -8,27 +6,6 @@ import { SNIPPETS } from "./snippets.js";
 export const metadata = {
   title: "HammXD Code — Kumpulan snippet scraper",
 };
-
-/** Baca preview kode tiap file: lewati header credit, ambil kode aslinya */
-async function withPreviews(snippets) {
-  return Promise.all(
-    snippets.map(async (s) => {
-      let preview = [];
-      try {
-        const code = await readFile(
-          path.join(process.cwd(), "..", "src", s.file),
-          "utf8"
-        );
-        // buang blok komentar header credit di awal file
-        const body = code.replace(/^\/\*\*[\s\S]*?\*\/\s*/, "");
-        preview = body.split("\n").filter((l) => l.trim()).slice(0, 14);
-      } catch {
-        /* file tidak terbaca: thumbnail kosong */
-      }
-      return { ...s, preview };
-    })
-  );
-}
 
 const EKOSISTEM = [
   {
@@ -57,8 +34,7 @@ const EKOSISTEM = [
   },
 ];
 
-export default async function HomePage() {
-  const snippets = await withPreviews(SNIPPETS);
+export default function HomePage() {
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
@@ -139,7 +115,7 @@ export default async function HomePage() {
             Arsip kode
           </h2>
           <div className="mt-4">
-            <SearchFilter snippets={snippets} />
+            <SearchFilter snippets={SNIPPETS} />
           </div>
         </section>
       </main>

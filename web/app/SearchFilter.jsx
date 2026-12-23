@@ -93,7 +93,7 @@ export default function SearchFilter({ snippets }) {
                 href={`/snippet/${s.slug}`}
                 className="glass block h-full overflow-hidden rounded-xl transition-colors hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0a0a0a]"
               >
-                <CodeThumb preview={s.preview} file={s.file} />
+                <CodeThumb snippet={s} />
                 <div className="p-4 pb-10">
                   <div className="flex flex-wrap gap-1.5">
                     {s.tags.map((t) => (
