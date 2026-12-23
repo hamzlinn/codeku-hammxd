@@ -5,6 +5,8 @@ import Link from "next/link";
 
 /**
  * Pencarian & filter koleksi snippet — client-side, instan.
+ * Chip kategori otomatis mengikuti tag semua snippet: tambah snippet baru
+ * dengan tag baru, chip nya muncul sendiri tanpa ubah komponen ini.
  */
 export default function SearchFilter({ snippets }) {
   const [q, setQ] = useState("");
@@ -25,30 +27,35 @@ export default function SearchFilter({ snippets }) {
 
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Cari snippet: tiktok, instagram, aes, inbox..."
-          aria-label="Cari snippet"
-          className="w-full rounded-xl border border-border glass px-4 py-2.5 text-sm placeholder:text-muted-fg/60"
-        />
-        <select
-          value={tag}
-          onChange={(e) => setTag(e.target.value)}
-          aria-label="Filter tag"
-          className="rounded-xl border border-border glass px-3 py-2.5 font-mono text-xs"
-        >
-          {tags.map((t) => (
-            <option key={t} value={t}>
-              {t === "semua" ? "semua tag" : t}
-            </option>
-          ))}
-        </select>
+      <input
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Cari snippet: tiktok, instagram, aes, inbox..."
+        aria-label="Cari snippet"
+        className="glass w-full rounded-full px-5 py-2.5 text-sm placeholder:text-muted-fg/60"
+      />
+
+      {/* chip kategori — otomatis dari tag semua snippet */}
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
+        {tags.map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setTag(t)}
+            aria-pressed={tag === t}
+            className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+              tag === t
+                ? "bg-foreground font-semibold text-background"
+                : "glass text-muted-fg hover:text-foreground"
+            }`}
+          >
+            {t === "semua" ? "Semua" : t}
+          </button>
+        ))}
       </div>
 
-      <p className="mt-3 font-mono text-xs text-muted-fg" aria-live="polite">
+      <p className="mt-4 font-mono text-xs text-muted-fg" aria-live="polite">
         {filtered.length} snippet
       </p>
 
@@ -57,7 +64,7 @@ export default function SearchFilter({ snippets }) {
           <li key={s.slug}>
             <Link
               href={`/snippet/${s.slug}`}
-              className="block h-full rounded-xl border border-border glass p-5 transition-colors hover:border-accent/60"
+              className="block h-full rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60"
             >
               <div className="flex flex-wrap gap-1.5">
                 {s.tags.map((t) => (
@@ -76,13 +83,13 @@ export default function SearchFilter({ snippets }) {
                 {s.desc}
               </p>
               <p className="mt-3 font-mono text-[10px] text-muted-fg">
-                src/{s.file} · baca selengkapnya 
+                src/{s.file}
               </p>
             </Link>
           </li>
         ))}
         {filtered.length === 0 && (
-          <li className="col-span-full rounded-xl border border-border glass p-8 text-center text-sm text-muted-fg">
+          <li className="col-span-full rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-fg">
             Tidak ada snippet yang cocok dengan pencarian kamu.
           </li>
         )}
