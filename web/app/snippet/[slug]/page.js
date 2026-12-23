@@ -38,18 +38,6 @@ export default async function SnippetPage({ params }) {
       <Header />
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10">
-        <div className="flex items-center justify-between gap-3">
-          <Link
-            href="/"
-            className="rounded-lg border border-border bg-card px-4 py-2 font-mono text-xs text-muted-fg transition-colors hover:border-accent hover:text-accent"
-          >
-            Kembali ke Menu Utama
-          </Link>
-          <p className="font-mono text-xs text-muted-fg">
-            {snippet.slug}
-          </p>
-        </div>
-
         <h1 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
           {snippet.title}
         </h1>
