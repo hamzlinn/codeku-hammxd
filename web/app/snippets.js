@@ -122,6 +122,13 @@ export const SNIPPETS = [
     desc: "Lacak rilis terbaru yt-dlp via GitHub API: versi, tanggal, changelog, dan link unduhan Windows/Linux/macOS.",
     tags: ["Scraper", "GitHub", "yt-dlp"],
   },
+  {
+    slug: "svg-to-am-xml",
+    title: "SVG ke XML — Konverter Alight Motion",
+    file: "svg2amxml.js",
+    desc: "Konversi SVG (rect, circle, ellipse, line) ke scene XML Alight Motion (amver 106) — self-contained, format sesuai skema komunitas.",
+    tags: ["Tools", "SVG", "Alight Motion"],
+  },
 ];
 
 export function findSnippet(slug) {

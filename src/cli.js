@@ -17,6 +17,7 @@ import * as iqc from "./iqc.js";
 import * as amfinder from "./amfinder.js";
 import * as kickstalk from "./kickstalk.js";
 import * as igwatcher from "./igwatcher.js";
+import * as svg2amxml from "./svg2amxml.js";
 import * as ytdlp from "./ytdlp.js";
 import * as xtweet from "./xtweet.js";
 import { closeBrowser } from "./browser.js";
@@ -49,6 +50,7 @@ Opsi:
   --kick <slug|url>   stalk channel Kick (followers, live, sosmed)
   --igwatch <user>    stalk IG publik: profil, posts, stories (via igwatcher)
   --ytdlp [n]         rilis yt-dlp terbaru (versi, changelog, link unduhan)
+  --svg2am <file.svg> konversi SVG ke scene XML Alight Motion [--out file.xml]
   --limit <n>         batas hasil --search (default: 20)
   --help              tampilkan bantuan ini
 
@@ -83,6 +85,7 @@ function parseArgs(argv) {
     kick: null,
     igwatch: null,
     ytdlp: null,
+    svg2am: null,
     limit: 20,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -106,6 +109,7 @@ function parseArgs(argv) {
     else if (a === "--kick") opts.kick = argv[++i];
     else if (a === "--igwatch") opts.igwatch = argv[++i];
     else if (a === "--ytdlp") opts.ytdlp = argv[++i] ?? "1";
+    else if (a === "--svg2am") opts.svg2am = argv[++i];
     else if (a === "--limit") opts.limit = Number(argv[++i]) || 20;
     else opts.urls.push(a);
   }
@@ -131,7 +135,7 @@ function printSearchResult(item, i) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
-  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick && !opts.igwatch && opts.ytdlp === null)) {
+  if (opts.help || (opts.urls.length === 0 && !opts.file && !opts.search && !opts.mail && !opts.roblox && !opts.genshin && !opts.hsr && !opts.mc && !opts.mcserver && !opts.iqc && !opts.amfinder && !opts.kick && !opts.igwatch && opts.ytdlp === null && !opts.svg2am)) {
     console.log(USAGE);
     process.exit(opts.help ? 0 : 1);
   }
@@ -243,6 +247,27 @@ async function main() {
     } else {
       console.log(`Status    : offline${r.recentCategories.length ? ` | kategori terakhir: ${r.recentCategories.join(", ")}` : ""}`);
     }
+    await closeBrowser();
+    return;
+  }
+
+  // mode SVG -> XML Alight Motion
+  if (opts.svg2am !== null && opts.svg2am !== undefined) {
+    if (typeof opts.svg2am !== "string" || opts.svg2am === "") {
+      console.error('Error: --svg2am butuh file SVG, contoh: --svg2am "logo.svg"');
+      process.exit(1);
+    }
+    console.log(`Konversi ${opts.svg2am} ...`);
+    const svg = await readFile(opts.svg2am, "utf8");
+    const opt = opts.out ? { title: opts.out.replace(/\.xml$/i, "") } : {};
+    const r = svg2amxml.convert(svg, opt);
+    const outPath = opts.out ?? opts.svg2am.replace(/\.svg$/i, "") + ".xml";
+    await mkdir(path.dirname(outPath), { recursive: true }).catch(() => {});
+    const { writeFile } = await import("node:fs/promises");
+    await writeFile(outPath, r.xml, "utf8");
+    console.log(`Shapes    : ${r.shapesParsed} | ukuran: ${r.size.width}x${r.size.height}`);
+    if (r.skipped) console.log(`Dilewati  : ${r.skipped} (belum didukung v1)`);
+    console.log(`Tersimpan : ${outPath}`);
     await closeBrowser();
     return;
   }
